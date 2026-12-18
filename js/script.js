@@ -59,6 +59,9 @@ else if(!p)V.innerHTML='<p>Choose a profile from Bride, Groom or NRI Profiles.</
 else if(k=='profile')V.innerHTML=two(p.id,info+(open?'<p>Family details are unlocked. See the contact page.</p>':'<p>Family and contact details are locked.</p>'+plan)+` <a class="btn alt" href="contactprofile.html?id=${p.id}">Contact</a>`);
 else if(k=='interest'){V.innerHTML=two('Express interest in '+p.id,'<label>Your message<textarea id="im">We would like to know more about this profile.</textarea></label><p><button type="button" class="btn" id="send">Send interest</button></p><p id="sent" role="status"></p>');$('#send').onclick=()=>{$('#sent').textContent='Demo: interest noted. Nothing was sent.';$('#send').disabled=true}}
 else V.innerHTML=two('Contact '+p.id,open?'<p><b>Sample details, demo only.</b><br>Family: father in business, mother a homemaker, one sibling.<br>Phone: 90000 00000</p>':'<p>Add a plan to see family and contact details.</p>'+plan)}
+/* Prices come from api/plans.php (config/plans.php); the numbers written in the page are the fallback. */
+const loadPrices=()=>location.protocol=='file:'?Promise.resolve(null):fetch('api/plans.php').then(r=>r.ok?r.json():null).then(x=>x&&x.plans||null).catch(()=>null);
+loadPrices().then(m=>{if(m)document.querySelectorAll('.plancard .price[data-p]').forEach(e=>{const p=m[e.dataset.p];if(p&&p.yearly)e.textContent='₹'+p.yearly.toLocaleString('en-IN')})});
 function initPay(){const F=document.querySelector('#pay');if(!F)return;
 /* display only: the server takes the charged amount from config/plans.php */
 const P={girls:[499,2499,4000],boys:[599,2999,5000],nri:[799,3999,6000]},D=['monthly','six_months','yearly'],T=['Monthly','6 Months','Yearly'];
@@ -67,6 +70,7 @@ if(P[want])F.elements.plan.value=want;
 const st=F.querySelector('#status'),btn=F.querySelector('button'),say=t=>st.textContent=t;
 const draw=()=>{const p=F.elements.plan.value,i=D.indexOf(F.elements.duration.value);F.querySelectorAll('.price').forEach(e=>e.textContent='₹'+P[e.dataset.p][i].toLocaleString('en-IN'));F.querySelector('#summary').textContent=F.querySelector(':checked').parentNode.querySelector('h3').textContent+', '+T[i]+': ₹'+P[p][i].toLocaleString('en-IN')};
 F.onchange=draw;draw();
+loadPrices().then(m=>{if(!m)return;for(const k in m)if(P[k]&&m[k].yearly)P[k][2]=m[k].yearly;draw()});
 const paid=()=>{try{return JSON.parse(sessionStorage.gmPaid||'[]')}catch(x){return window.gmPaid||[]}};
 const unlock=()=>{const l=document.querySelector('#locked'),need=id&&{B:'girls',G:'boys',N:'nri'}[id[3]];if(need&&paid().includes(need)){l.hidden=false;l.textContent='Unlocked (demo) for '+id+'. Family: father in business, mother a homemaker, one sibling. Contact: 90000 00000. These are sample details.'}};unlock();
 const demo=()=>{const plan=F.elements.plan.value,sum=F.querySelector('#summary').textContent;btn.hidden=true;
@@ -79,14 +83,16 @@ else if(d.x=='bad')show('Payment failed. No membership was activated.<div class=
 else if(d.x=='retry')methods();
 else if(d.x=='ok'){show('Verifying payment…');setTimeout(()=>{window.gmPaid=[...paid(),plan];try{sessionStorage.gmPaid=JSON.stringify(window.gmPaid)}catch(x){}
 show('Payment successful. Membership active.<br>Receipt DEMO-'+Date.now().toString().slice(-6)+': '+sum+', '+d.v);btn.hidden=false;unlock()},1200)}}};
-F.addEventListener('change',()=>{st.textContent='';btn.hidden=false});
-const post=async(u,d)=>{const r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}),j=await r.json();if(!r.ok)throw Error(j.error);return j};
+F.addEventListener('change',()=>{st.textContent='';btn.hidden=false;btn.disabled=false});
+const E=m=>Object.assign(Error(m),{ok:1});
+const post=async(u,d)=>{let r,x;try{r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});x=await r.json()}catch(e){throw Error('')}if(!r.ok)throw E(x.error||'');return x};
+const rzp=()=>window.Razorpay?Promise.resolve():new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://checkout.razorpay.com/v1/checkout.js';s.onload=res;s.onerror=()=>rej(E('Could not load the payment window. Check your internet connection and try again.'));document.head.appendChild(s)});
 F.onsubmit=async e=>{e.preventDefault();
 if(window.DEMO||location.protocol=='file:'){demo();return}
 btn.disabled=true;say('Creating your order…');
-try{const o=await post('api/create-order.php',{plan:F.elements.plan.value,duration:F.elements.duration.value});
+try{const plan=F.elements.plan.value,o=await post('api/create-order.php',{plan,duration:F.elements.duration.value});await rzp();
 new Razorpay({key:o.key_id,order_id:o.order_id,amount:o.amount,currency:o.currency,name:'Goud Marriage',description:o.plan_name,theme:{color:'#075329'},
 modal:{ondismiss:()=>{btn.disabled=false;say('Payment window closed. You can try again.')}},
-handler:async r=>{say('Verifying payment…');try{say((await post('api/verify-payment.php',r)).message)}catch(x){say('We could not confirm the payment yet. Do not pay again; contact support.')}}}).open();say('')}
-catch(x){btn.disabled=false;say('Payment could not start. Please try again later.')}}}
+handler:async r=>{say('Verifying payment…');try{const v=await post('api/verify-payment.php',r);window.gmPaid=[...paid(),plan];try{sessionStorage.gmPaid=JSON.stringify(window.gmPaid)}catch(x){}say(v.message);unlock()}catch(x){say('We could not confirm the payment yet. Do not pay again; contact support.')}}}).open();say('')}
+catch(x){btn.disabled=false;say(x.ok?x.message:'Payment could not start. Please try again later.')}}}
 if(!window.PAGES)initPay();
