@@ -94,12 +94,12 @@ header>a{background:transparent}header nav a,.quick a{color:#075329}header nav a
 .memtop{padding-block:clamp(14px,3vh,32px)}
 .memtop h1{font-size:2.2rem;margin:0 0 2px;text-align:center}
 .memtop>p{margin:0 0 6px;text-align:center}
-#pay .memtop h2{font-size:1.4rem;margin:clamp(8px,2vh,22px) 0 clamp(8px,2vh,18px);text-align:center}
+#pay .memtop h2{font-size:1.4rem;margin:0 0 clamp(8px,2vh,18px);text-align:center}
 .mem .plans{grid-template-columns:repeat(3,minmax(0,1fr));justify-content:stretch;gap:24px}
 .mem .plancard{min-height:0;padding:clamp(18px,3.5vh,40px) 22px}
 .mem .plancard h3{font-size:clamp(1.45rem,3vh,1.9rem);margin:0 0 6px}
 .mem .plancard .price{font-size:clamp(2.2rem,5vh,3.4rem)}
 .mem .plancard ul{margin:clamp(12px,2.4vh,28px) 0 0;gap:clamp(6px,1.4vh,14px);font-size:clamp(15px,2vh,18px)}
 .mem .wrap:last-child{padding-block:8px 36px}
-@media(min-width:901px){.memtop{min-height:calc(100vh - 152px);min-height:calc(100svh - 152px);display:flex;flex-direction:column}.mem .plans{flex:1;align-content:center}}
+@media(min-width:901px){.memtop{min-height:calc(100vh - 152px);min-height:calc(100svh - 152px);display:flex;flex-direction:column}.mem .choose{flex:1;display:flex;flex-direction:column;justify-content:center}}
 @media(max-width:900px){.mem .plans{grid-template-columns:minmax(0,420px);justify-content:center}}
