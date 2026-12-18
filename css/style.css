@@ -59,3 +59,10 @@ header,.quick{background-color:#fff;background-image:linear-gradient(110deg,tran
 header>a{background:transparent}header nav a,.quick a{color:#075329}header nav a.on,.quick a.on{background:#dff0e4;color:#06451F}header nav a:hover:not(.on),.quick a:hover:not(.on){background:#eef7f0}.quick{box-shadow:0 2px 8px #07532920}#menu{background:#eef7f0}
 @media(max-width:1100px){header nav{background:#fff}}
 *,*::before,*::after{font-family:"Times New Roman",Tinos,Times,serif!important}
+.visit{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:18px}
+.visit .box h3{display:flex;align-items:center;gap:10px;font-size:1.5rem}
+.visit .box h3 svg{width:22px;height:22px;flex:none;fill:none;stroke:#D6A72C;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.visit address{font-style:normal}.visit .box p{margin:0 0 6px}.visit a:not(.btn){font-weight:600}.visit .btn{margin-top:8px}
+.mapbox{margin-top:18px;background:#fff;box-shadow:0 2px 10px #07532918;padding:16px}.mapbox h3{margin:0 0 12px;font-size:1.5rem}
+.mapbox iframe{display:block;width:100%;height:380px;border:0}.mapbox p{margin:12px 0 0}
+@media(max-width:700px){.mapbox iframe{height:300px}}
