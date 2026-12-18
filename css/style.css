@@ -72,3 +72,18 @@ header>a{background:transparent}header nav a,.quick a{color:#075329}header nav a
 .lead:not(.plain){min-height:380px;height:calc(100vh - 152px);height:calc(100svh - 152px)}
 .lead:not(.plain) .copy h1{font-size:clamp(2.4rem,min(5vw,9vh),4.8rem)}
 }
+
+/* Membership plans: vertical cards (home page + membership page) */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,320px));justify-content:center;gap:24px}
+.plancard{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;background:#fff;border-top:4px solid #D6A72C;box-shadow:0 6px 20px #07532920;padding:28px 22px 24px;min-height:380px;margin:0;transition:box-shadow .2s}
+.plancard:hover{box-shadow:0 10px 28px #07532938}
+.plancard h3{margin:0 0 10px;font-size:1.7rem}
+.plancard .price{display:block;font:700 2.6rem/1 'Cormorant Garamond',serif;color:#075329}
+.plancard .price::after{content:" / year";font:600 13px Inter,sans-serif;color:#183B27}
+.plancard ul{list-style:none;padding:0;margin:20px 0 24px;display:grid;gap:10px;text-align:left}
+.plancard li{position:relative;padding-left:24px}
+.plancard li::before{content:"\2713";position:absolute;left:0;color:#075329;font-weight:700}
+.plancard .btn{margin-top:auto;width:100%}
+.plancard.pick input{position:absolute;top:14px;right:14px;width:18px;height:18px;justify-self:auto}
+.plancard.pick:has(:checked){background:#f2faf4;outline:3px solid #075329}
+@media(max-width:900px){.plans{grid-template-columns:minmax(0,340px)}.plancard{min-height:0}}
