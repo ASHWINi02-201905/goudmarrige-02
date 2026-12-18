@@ -53,8 +53,8 @@ header nav{flex:1;justify-content:space-evenly;align-items:center}header nav a{c
 @media(max-width:1100px){header nav{background:#075329;align-items:stretch}}
 @media(min-width:1100px){#filters{top:88px}}
 html{scroll-padding-top:96px}
-header,.quick{background-color:#fff;background-image:linear-gradient(110deg,transparent 35%,#7bc99633 50%,transparent 65%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='60'%3E%3Ctext x='10' y='38' font-family='Times New Roman' font-size='20' fill='%23075329' fill-opacity='.07'%3EGoud Marriage%3C/text%3E%3C/svg%3E");background-size:250% 100%,220px 60px;animation:flash 7s linear infinite}
-@keyframes flash{from{background-position:150% 0,0 0}to{background-position:-100% 0,0 0}}
+header,.quick{background-color:#fff;background-image:linear-gradient(110deg,transparent 35%,#7bc99633 50%,transparent 65%);background-size:250% 100%;animation:flash 7s linear infinite}
+@keyframes flash{from{background-position:150% 0}to{background-position:-100% 0}}
 @media(prefers-reduced-motion:reduce){header,.quick{animation:none}}
 header>a{background:transparent}header nav a,.quick a{color:#075329}header nav a.on,.quick a.on{background:#dff0e4;color:#06451F}header nav a:hover:not(.on),.quick a:hover:not(.on){background:#eef7f0}.quick{box-shadow:0 2px 8px #07532920}#menu{background:#eef7f0}
 @media(max-width:1100px){header nav{background:#fff}}
