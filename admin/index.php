@@ -72,9 +72,26 @@ if (($_GET['export'] ?? '') === 'csv') {
     exit;
 }
 
+$ok = function ($v) { return $v ? '<span class="paid">OK</span>' : '<span class="failed">Fix needed</span>'; };
+$kid = (string) cfg('razorpay_key_id', '');
+$dd = (string) cfg('data_dir', GM_ROOT . '/data');
+$checks = [
+    'PHP ' . PHP_VERSION . ' (7.4 or newer)' => version_compare(PHP_VERSION, '7.4', '>='),
+    'curl extension' => function_exists('curl_init'),
+    'sqlite database folder is writable' => is_dir($dd) && is_writable($dd),
+    'config/config.php found' => is_file(GM_ROOT . '/config/config.php'),
+    'Razorpay keys set (' . (strpos($kid, 'rzp_live_') === 0 ? 'LIVE mode' : (strpos($kid, 'rzp_test_') === 0 ? 'test mode' : 'not set')) . ')' => keys_ready(),
+    'Webhook secret set' => (string) cfg('webhook_secret', '') !== '',
+    'Site served over HTTPS' => !empty($_SERVER['HTTPS']) || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https'),
+];
+$sys = '<details' . (in_array(false, $checks, true) ? ' open' : '') . '><summary><b>System check</b></summary><table>';
+foreach ($checks as $label => $v) { $sys .= '<tr><td>' . $h($label) . '</td><td>' . $ok($v) . '</td></tr>'; }
+$sys .= '</table></details>';
+
 $paid = array_filter($rows, function ($r) { return $r['status'] === 'paid'; });
 $sum = 0; foreach ($paid as $r) { $sum += $r['amount']; }
 $b = '<div class="bar"><h1>Orders</h1><form method="post"><input type="hidden" name="do" value="logout"><input type="hidden" name="csrf" value="' . $h($csrf) . '"><a class="btn" href="?export=csv">Download CSV</a> <button>Sign out</button></form></div>';
+$b .= $sys;
 $b .= '<div class="cards"><div class="c">Paid orders<b>' . count($paid) . '</b></div><div class="c">Total received<b>₹' . number_format($sum / 100) . '</b></div>';
 foreach ($plans as $k => $p) { $b .= '<div class="c">' . $h($p['name']) . '<b>₹' . number_format($p['yearly']) . '/yr</b></div>'; }
 $b .= '</div><p>Prices are changed in <code>config/plans.php</code>.</p><div class="wide"><table><tr><th>Date (UTC)</th><th>Plan</th><th>Amount</th><th>Status</th><th>Payer</th><th>Order / Payment</th></tr>';

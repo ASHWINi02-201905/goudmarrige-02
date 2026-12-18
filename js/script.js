@@ -85,7 +85,9 @@ else if(d.x=='ok'){show('Verifying payment…');setTimeout(()=>{window.gmPaid=[.
 show('Payment successful. Membership active.<br>Receipt DEMO-'+Date.now().toString().slice(-6)+': '+sum+', '+d.v);btn.hidden=false;unlock()},1200)}}};
 F.addEventListener('change',()=>{st.textContent='';btn.hidden=false;btn.disabled=false});
 const E=m=>Object.assign(Error(m),{ok:1});
-const post=async(u,d)=>{let r,x;try{r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});x=await r.json()}catch(e){throw Error('')}if(!r.ok)throw E(x.error||'');return x};
+const post=async(u,d)=>{let r,x;try{r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})}catch(e){console.error('Payment API unreachable:',u,e);throw Error('')}
+try{x=await r.json()}catch(e){console.error('Payment API did not return JSON: '+u+' HTTP '+r.status+'. The website host must run PHP (see BACKEND.md).');throw E('The payment service is not available on this website yet. Please contact us to complete your membership.')}
+if(!r.ok)throw E(x.error||'');return x};
 const rzp=()=>window.Razorpay?Promise.resolve():new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://checkout.razorpay.com/v1/checkout.js';s.onload=res;s.onerror=()=>rej(E('Could not load the payment window. Check your internet connection and try again.'));document.head.appendChild(s)});
 F.onsubmit=async e=>{e.preventDefault();
 if(window.DEMO||location.protocol=='file:'){demo();return}
