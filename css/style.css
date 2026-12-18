@@ -88,9 +88,9 @@ header>a{background:transparent}header nav a,.quick a{color:#075329}header nav a
 .plancard.pick:has(:checked){background:#f2faf4;outline:3px solid #075329}
 @media(max-width:900px){.plans{grid-template-columns:minmax(0,340px)}.plancard{min-height:0}}
 
-/* Membership page: title, plans and the quick-links bar fit in the first screen; "Review and pay" follows below */
+/* Membership page: compact title + plans, quick-links bar right under the plans (fits the first screen); "Review and pay" follows below */
 .mem{padding:0}
-.memtop{padding-block:18px}
+.memtop{padding-block:18px 24px}
 .memtop h1{font-size:2.2rem;margin:0 0 2px}
 .memtop>p{margin:0 0 6px}
 #pay .memtop h2{font-size:1.4rem;margin:10px 0}
@@ -99,4 +99,3 @@ header>a{background:transparent}header nav a,.quick a{color:#075329}header nav a
 .mem .plancard .price{font-size:2.2rem}
 .mem .plancard ul{margin:12px 0 0;gap:6px}
 .mem .wrap:last-child{padding-block:8px 36px}
-@media(min-width:761px){.memtop{min-height:calc(100vh - 152px);min-height:calc(100svh - 152px);display:flex;flex-direction:column;justify-content:center}}
