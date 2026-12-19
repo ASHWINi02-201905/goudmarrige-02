@@ -177,3 +177,6 @@ label:has(>input[type=checkbox]){display:flex;align-items:center;gap:0}
 .pfico{display:none!important}
 
 .acct-pill .acct-btn,.acct-pill .acct-btn:hover,.acct-pill .acct-btn:focus{padding:8px 12px}
+
+/* Overview card: no photo block, details use the full width */
+.up-hero,.up-hero:is(*){grid-template-columns:minmax(0,1fr)!important}

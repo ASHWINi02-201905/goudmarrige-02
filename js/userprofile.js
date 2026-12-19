@@ -78,7 +78,7 @@ const V={};
 V.overview=()=>{const d=S.d,m=mainPhoto(),p=pct(),miss=missing(),D=GM.data();
  const todo=[...(S.photos.length?[]:[['Add a profile photo','photo']]),...REQ.filter(([k])=>!String(S.d[k]||'').trim()).map(([k,l])=>['Add '+l.toLowerCase(),k])],pill=([l,k])=>`<li><button type="button" class="up-pill" data-up="todo" data-k="${k}">${svg('plus')}${esc(l)}</button></li>`;
  return `<h2>Overview</h2>${flash()}
- <div class="up-hero"><div class="up-pic">${pic(m,'up-photo','Profile photograph of '+d.name)}</div>
+ <div class="up-hero">
  <div><h2>${esc(d.name)}</h2>
  <div class="up-badges"><span class="badge gold">Matrimonial ID ${esc(U.pid)}</span>${S.s.hide?`<span class="badge">${svg('lock')}Profile hidden</span>`:`<span class="badge">${svg('eye')}Visible to members</span>`}</div>
  ${dl([['Age',ageOf(d.dob)?ageOf(d.dob)+' years':''],['Height',d.height],['Location',d.loc],['Education',d.qual],['Occupation',d.job],['Religion',d.religion],['Caste and sub-caste',[d.caste,d.sub].filter(Boolean).join(', ')],['Gothram',d.gothram],['Marital status',d.mar]])}
