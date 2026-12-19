@@ -94,6 +94,7 @@ const goto=h=>{if(location.hash.slice(1)==h)location.reload();else location.hash
 const mountNav=()=>{
  const u=GM.user(),hd=document.querySelector('header');
  const mn=hd&&hd.querySelector('nav');
+ if(mn){const ab=mn.querySelector('a[href="about.html"]');if(ab)mn.append(ab)} /* About Us sits right before My Profile */
  if(!u){if(mn&&!mn.querySelector('a[href="myprofile.html"]')){const a=document.createElement('a');a.href='myprofile.html';a.textContent='My Profile';if(location.hash.slice(1).split('?')[0]=='myprofile')a.className='on';mn.append(a)}return}
  if(hd&&!hd.querySelector('.acct')){
   const first=esc(u.name.split(/\s+/)[0].slice(0,14)),L=(h,i,t)=>`<a href="${h}">${svg(i)}${t}</a>`,d=GM.data();
