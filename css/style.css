@@ -401,3 +401,32 @@ section:has(#view[data-k="profile"]){padding-block:2px 8px}
 
 /* Footer starts below the first screen; it shows after scrolling */
 main:has(#view[data-k="profile"]){min-height:calc(100vh - var(--hh,88px))}
+/* Fill the whole first screen (desktop) */
+@media(min-width:901px){
+main:has(#view[data-k="profile"]){display:flex;flex-direction:column}
+main:has(#view[data-k="profile"])>.title,main:has(#view[data-k="profile"])>.quick{flex:none}
+section:has(#view[data-k="profile"]){flex:1;display:flex;padding-bottom:64px!important}
+#view[data-k="profile"]{flex:1;display:flex;width:100%}
+#view[data-k="profile"] .profile{flex:1;align-items:stretch}
+.profile .card.pside{display:flex;flex-direction:column}
+.profile .card.pside img,.profile .card.pside .ph{height:auto!important;flex:1 1 auto!important;min-height:110px}
+.profile .box.pright{display:flex;flex-direction:column}
+.profile .box.pright .lockbox{flex:none}
+.profile .box.pright .profile-plans{flex:1;display:flex;flex-direction:column;margin:14px 0 6px!important}
+.profile .box.pright .profile-plans .plans{flex:1}
+.profile .box.pright .profile-plans .plancard{justify-content:center;padding-block:38px 14px}
+.profile .box.pright .profile-plans .plancard .btn{margin-top:14px!important}
+.profile .box.pright .pbtn{flex:none}
+}
+
+.pbtns{flex:none}
+@media(min-width:901px){section:has(#view[data-k="profile"]){padding-bottom:58px!important}}
+@media(min-width:901px){#view[data-k="profile"]{margin-block:0!important}section:has(#view[data-k="profile"]){padding-top:6px!important;padding-bottom:67px!important}}
+
+.pfeat{display:none!important}
+@media(min-width:901px) and (min-height:741px){
+.profile .box.pright .pfeat{display:grid!important;margin:12px 0 0;gap:8px;font-size:clamp(14px,1.9vh,17px)}
+.profile .box.pright .profile-plans .plancard .btn{margin-top:auto!important}
+.profile .box.pright .profile-plans .plancard .price{font-size:clamp(1.6rem,3.6vh,2.4rem)}
+.profile .box.pright .profile-plans .plancard h3{font-size:clamp(1.05rem,2.4vh,1.5rem)}
+}
