@@ -1,5 +1,6 @@
-/* My Profile: frontend only, sample data.
-   These screens are a design preview. Edits are kept in this browser tab (sessionStorage) so the screens feel real.
+/* My Profile: frontend only.
+   Shows the signed-in member's own details from the site's existing account (js/account.js). Extra profile details,
+   photos, preferences and settings are kept in this browser (localStorage, one entry per member).
    Nothing is sent to a server, and there is no login, API or payment code here. */
 (()=>{
 const $=(s,r=document)=>r.querySelector(s);
@@ -26,38 +27,31 @@ const IC={
 const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[k]}"/></svg>`;
 const PAGE=(location.hash.slice(1)||'index').split('?')[0];
 
-/* ---- Profile icon at the top left of the nav, on every page ---- */
+/* ---- Profile icon at the top right of the nav, on every page ---- */
 (()=>{
  const hd=document.querySelector('header');if(!hd||hd.querySelector('.pfico'))return;
  const a=document.createElement('a');a.className='pfico'+(PAGE=='myprofile'?' on':'');
  a.setAttribute('href','myprofile.html');a.setAttribute('aria-label','My profile');a.title='My profile';
  if(PAGE=='myprofile')a.setAttribute('aria-current','page');
- a.innerHTML=svg('user');hd.insertBefore(a,hd.querySelector('nav'));
+ a.innerHTML=svg('user');hd.appendChild(a);
 })();
 
 const root=$('#up-root');if(!root)return;
 
-/* ---- Sample data ---- */
-const photo=n=>'assets/images/profiles/'+n+'.png';
-const DEFAULT={
- mid:'GM-M482915',
- d:{name:'Sravani Goud',gender:'Female',dob:'1998-03-14',height:"5'4",mar:'Never married',tongue:'Telugu',religion:'Hindu',caste:'Goud',sub:'Telangana Goud',gothram:'Kashyapa',native:'Warangal, Telangana',loc:'Hyderabad, Telangana',
-  about:'I am a software engineer from Hyderabad who values family, honesty and a simple, happy home. I enjoy reading, cooking and travelling with family. I am looking for a caring, well-settled partner from a good Goud family.',
-  qual:'B.Tech, Computer Science',college:'JNTU Hyderabad',job:'Software Engineer',company:'',income:'',wloc:'Hyderabad',
-  fjob:'Retired bank manager',mjob:'Homemaker',brothers:'1 (unmarried)',sisters:'None',ftype:'Nuclear family',fstatus:'Middle class',floc:'Warangal',
-  btime:'06:42',bplace:'Warangal',rashi:'Mesha (Aries)',nak:'Ashwini',
-  food:'Vegetarian',hobbies:'Reading, cooking, classical dance',interests:'Travel, music, volunteering',langs:'Telugu, English, Hindi'},
- p:{amin:'27',amax:'32',hmin:"5'6",hmax:"6'0",edu:'B.Tech, MBA or any postgraduate degree',job:'Software, engineering, medicine or business',loc:'Hyderabad, Bengaluru or abroad',com:'Goud',mar:'Never married',
-  more:'A well-settled, respectful partner who values family and is open to both of us continuing our careers.'},
- photos:[{id:'p1',src:photo('B101'),pv:false},{id:'p2',src:photo('B102'),pv:false},{id:'p3',src:photo('B103'),pv:true},{id:'p4',src:photo('B104'),pv:false}],
- main:'p1',
- s:{vis:'all',email:true,sms:false,tips:true,hide:false,pv:true}
-};
-const KEY='gm_ui_myprofile';
-const clone=o=>JSON.parse(JSON.stringify(o));
-let S=null;try{S=JSON.parse(sessionStorage.getItem(KEY))}catch(e){}
-if(!S||!S.d||!S.p||!Array.isArray(S.photos)||!S.s)S=clone(DEFAULT);
-const save=()=>{try{sessionStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){return false}};
+/* ---- The signed-in member (read from the site's existing account in js/account.js) ---- */
+const U0=window.GM&&GM.user&&GM.user();
+if(!U0){root.innerHTML=`<div class="box"><h2>Please login</h2><p>Login to see and edit your profile, photos and partner preferences.</p><p><a class="btn" href="login.html?next=myprofile">${svg('user')}Login</a> <a class="btn alt" href="register.html?next=myprofile">${svg('plus')}Register free</a></p></div>`;return}
+let U=U0;
+const KEY='gm_profile_'+U.uid;
+/* these profile fields are the same as the account's own fields, so the two always agree */
+const SHARED={name:'name',dob:'dob',height:'height',loc:'city',qual:'edu',job:'job',caste:'com',about:'about'};
+let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.d||!S.p||!Array.isArray(S.photos)||!S.s)S={d:{},p:{},photos:[],main:'',s:{vis:'all',email:true,sms:false,tips:true,hide:false,pv:true}};
+if(!('gender' in S.d))S.d.gender=U.looking=='Bride'?'Male':U.looking=='Groom'?'Female':'';
+if(!('mar' in S.d))S.d.mar=U.mar=='First marriage'?'Never married':'';
+const syncFromUser=()=>{U=GM.user()||U;for(const k in SHARED)S.d[k]=U[SHARED[k]]||''};
+syncFromUser();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){return false}};
 
 /* ---- Helpers ---- */
 const ageOf=dob=>{const b=new Date(dob);if(!dob||isNaN(b))return '';const n=new Date();let a=n.getFullYear()-b.getFullYear();if(n.getMonth()<b.getMonth()||(n.getMonth()==b.getMonth()&&n.getDate()<b.getDate()))a--;return a};
@@ -87,17 +81,16 @@ let FLASH='';
 const flash=()=>{const f=FLASH;FLASH='';return f?`<div class="up-msg up-ok" role="status">${esc(f)}</div>`:''};
 
 const V={};
-V.overview=()=>{const d=S.d,m=mainPhoto(),p=pct(),miss=missing();
+V.overview=()=>{const d=S.d,m=mainPhoto(),p=pct(),miss=missing(),D=GM.data();
  const todo=[...(S.photos.length?[]:['Add a profile photo']),...miss.map(x=>'Add '+x.toLowerCase())];
  return `<h2>Overview</h2>${flash()}
  <div class="up-hero"><div class="up-pic">${pic(m,'up-photo','Profile photograph of '+d.name)}</div>
  <div><h2>${esc(d.name)}</h2>
- <div class="up-badges"><span class="badge gold">Matrimonial ID ${esc(S.mid)}</span>${S.s.hide?`<span class="badge">${svg('lock')}Profile hidden</span>`:`<span class="badge">${svg('eye')}Visible to members</span>`}</div>
+ <div class="up-badges"><span class="badge gold">Matrimonial ID ${esc(U.pid)}</span>${S.s.hide?`<span class="badge">${svg('lock')}Profile hidden</span>`:`<span class="badge">${svg('eye')}Visible to members</span>`}</div>
  ${dl([['Age',ageOf(d.dob)?ageOf(d.dob)+' years':''],['Height',d.height],['Location',d.loc],['Education',d.qual],['Occupation',d.job],['Religion',d.religion],['Caste and sub-caste',[d.caste,d.sub].filter(Boolean).join(', ')],['Gothram',d.gothram],['Marital status',d.mar]])}
  <div class="up-meter"><p id="up-pct-l">Profile completion: ${p}%</p><div class="bar2" role="progressbar" aria-labelledby="up-pct-l" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p}"><i style="width:${p}%"></i></div></div>
  <div class="up-acts"><a class="btn" href="myprofile.html?tab=edit">${svg('edit')}Edit Profile</a><button type="button" class="btn alt" data-up="preview">${svg('eye')}Preview Profile</button></div></div></div>
- <div class="stats"><div class="stat"><b>128</b>Profile views, last 30 days</div><div class="stat"><b>14</b>Interests received</div><div class="stat"><b>9</b>Shortlisted by members</div><div class="stat"><b>${S.photos.length}</b>Photos in gallery</div></div>
- <p class="up-note">Figures and profile details shown are sample data.</p>
+ <div class="stats"><a class="stat" href="account.html?tab=shortlist"><b>${D.shortlist.length}</b>Shortlisted</a><a class="stat" href="account.html?tab=interests"><b>${D.interests.length}</b>Interests sent</a><a class="stat" href="account.html?tab=requests"><b>${D.requests.length}</b>Contact requests</a><a class="stat" href="myprofile.html?tab=gallery"><b>${S.photos.length}</b>Photos in gallery</a></div>
  <h3>${todo.length?'Make your profile stronger':'Your profile is complete'}</h3>
  ${todo.length?`<ul class="up-todo">${todo.slice(0,8).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${todo.length>8?`<p class="up-note">and ${todo.length-8} more.</p>`:''}<p><a class="btn" href="myprofile.html?tab=edit">${svg('edit')}Complete your profile</a></p>`:'<p>All sections are filled in. Members see a complete profile.</p>'}`};
 
@@ -110,8 +103,7 @@ V.profile=()=>{const d=S.d,p=S.p;
  ${sec('Family Details',dl([["Father's occupation",d.fjob],["Mother's occupation",d.mjob],['Brothers',d.brothers],['Sisters',d.sisters],['Family type',d.ftype],['Family status',d.fstatus],['Family location',d.floc]]))}
  ${sec('Horoscope Details',dl([['Birth date',dob()],['Birth time',fmtTime(d.btime)],['Birthplace',d.bplace],['Rashi',d.rashi],['Nakshatram',d.nak],['Gothram',d.gothram]]))}
  ${sec('Lifestyle &amp; Interests',dl([['Food habits',d.food],['Hobbies',d.hobbies],['Interests',d.interests],['Languages known',d.langs]]))}
- <article class="up-sec"><div class="up-sech"><h3>Partner Preferences</h3><a class="btn alt" href="myprofile.html?tab=prefs">${svg('edit')}Edit</a></div>${dl([['Preferred age',range(p.amin,p.amax,' years')],['Height',range(p.hmin,p.hmax)],['Education',p.edu],['Profession',p.job],['Location',p.loc],['Community',p.com],['Marital status',p.mar],['Additional expectations',p.more,1]])}</article>
- <p class="up-note">Profile details shown are sample data.</p>`};
+ <article class="up-sec"><div class="up-sech"><h3>Partner Preferences</h3><a class="btn alt" href="myprofile.html?tab=prefs">${svg('edit')}Edit</a></div>${dl([['Preferred age',range(p.amin,p.amax,' years')],['Height',range(p.hmin,p.hmax)],['Education',p.edu],['Profession',p.job],['Location',p.loc],['Community',p.com],['Marital status',p.mar],['Additional expectations',p.more,1]])}</article>`};
 
 /* form field builder: src = S.d or S.p, pre = id prefix */
 const fld=(src,n,l,o={})=>{const pre=o.pre||'f',id=pre+'-'+n,v=src[n]==null?'':src[n];
@@ -162,18 +154,19 @@ const tile=(p,main,i)=>{const alt=main?'Main profile photo of '+S.d.name:'Photo 
 V.gallery=()=>{const m=mainPhoto(),rest=S.photos.filter(p=>p!==m),full=S.photos.length>=8;
  return `<h2>Photo Gallery</h2><p>You have ${S.photos.length} of 8 photos. Photos marked <span class="badge">${svg('lock')}Private</span> are shown only to members you accept. Your main photo is always visible.</p>
  <div class="up-msg${FLASH?' up-ok':''}" id="up-msg" role="alert">${esc(FLASH)}</div>
- <div class="up-gal"><div class="up-gmain"><h3>Main photo</h3>${m?tile(m,true,0):'<p>No photo yet. Add one to the right.</p>'}</div>
+ <div class="up-gal"><div class="up-gmain"><h3>Main photo</h3>${m?tile(m,true,0):`<div class="up-tile"><div class="up-noph" role="img" aria-label="No main photo yet">${svg('user')}</div><p class="up-note up-pad">No main photo yet. Add your first photo and it becomes your main photo.</p></div>`}</div>
  <div><h3>More photos (${rest.length})</h3><div class="up-thumbs">${rest.map((p,i)=>tile(p,false,i+2)).join('')}
  ${full?'<p class="up-note">You have reached 8 photos. Delete one to add another.</p>':`<label class="up-add" for="up-addin">${svg('plus')}Add photo<small>JPG, PNG or WebP, up to 5 MB</small><input id="up-addin" class="vh" type="file" accept="image/jpeg,image/png,image/webp"></label>`}</div></div></div>
- <p class="up-note">Sample photos shown. Photos you add are kept in this browser tab only.</p>`};
+ <p class="up-note">Photos you add are saved in this browser only.</p>`};
 
-V.membership=()=>{const s=addDays(-40),e=addDays(325),left=Math.max(0,Math.ceil((e-Date.now())/864e5));
- return `<h2>Membership Details</h2><p class="up-note">Sample plan shown for design. Real plans are added from the Membership page.</p>
- <div class="up-plan"><div><span class="badge">Active</span><h3>Girls Profiles</h3><div class="up-price">₹4,000 <small>/ year</small></div><p><a class="btn" href="membership.html">${svg('card')}Renew or upgrade</a></p></div>
- <div>${dl([['Started',fmtDate(s)],['Valid until',fmtDate(e)],['Days left',String(left)],['Contact access used','42 of 100 profiles']])}
- <div class="bar2" role="progressbar" aria-label="Contact access used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="42"><i style="width:42%"></i></div>
- <ul class="up-benefits"><li>Family details</li><li>Horoscope</li><li>Contact details</li><li>100 profiles with contact access</li></ul></div></div>
- <h3>Payment history</h3><table class="tbl"><thead><tr><th scope="col">Date</th><th scope="col">Receipt</th><th scope="col">Plan</th><th scope="col">Amount</th><th scope="col">Status</th></tr></thead><tbody><tr><td>${fmtDate(s)}</td><td>DEMO-482915</td><td>Girls Profiles, yearly</td><td>₹4,000</td><td><span class="badge">Paid (sample)</span></td></tr></tbody></table>`};
+V.membership=()=>{const L=GM.data().planInfo.slice().sort((x,y)=>y.start-x.start),act=L.find(x=>x.end>Date.now());
+ const PLAN={girls:'Girls Profiles',boys:'Boys Profiles',nri:'NRI Profiles'},DUR={monthly:'Monthly',six_months:'6 Months',yearly:'Yearly'};
+ const left=act?Math.max(0,Math.ceil((act.end-Date.now())/864e5)):0;
+ return `<h2>Membership Details</h2>
+ <div class="up-plan"><div>${act?'<span class="badge">Active</span>':'<span class="badge gold">No active plan</span>'}<h3>${act?esc(PLAN[act.plan]||act.plan):'Free membership'}</h3>${act?`<p>${esc(DUR[act.duration]||act.duration)} plan</p>`:'<p>Creating a profile is free. A plan opens family details, horoscope and contact details of profiles.</p>'}<p><a class="btn" href="membership.html">${svg('card')}${act?'Renew or upgrade':'Add a plan'}</a></p></div>
+ <div>${act?dl([['Started',fmtDate(act.start)],['Valid until',fmtDate(act.end)],['Days left',String(left)]]):''}<ul class="up-benefits"><li>Family details</li><li>Horoscope</li><li>Contact details</li><li>100 profiles with contact access</li></ul></div></div>
+ ${L.length?`<h3>Plan history</h3><table class="tbl"><thead><tr><th scope="col">Plan</th><th scope="col">Duration</th><th scope="col">Started</th><th scope="col">Valid until</th><th scope="col">Status</th></tr></thead><tbody>${L.map(x=>`<tr><td>${esc(PLAN[x.plan]||x.plan)}</td><td>${esc(DUR[x.duration]||x.duration)}</td><td>${fmtDate(x.start)}</td><td>${fmtDate(x.end)}</td><td>${x.end>Date.now()?'<span class="badge">Active</span>':'<span class="badge gold">Expired</span>'}</td></tr>`).join('')}</tbody></table>`:''}
+ <p class="up-note">Payments in this version are a demo and no money is taken.</p>`};
 
 V.settings=()=>{const s=S.s,ck=(n,l,on)=>`<label><input type="checkbox" name="${n}"${on?' checked':''}>${l}</label>`;
  return `<h2>Settings</h2><p>Choose who sees your profile and how we contact you.</p>
@@ -188,7 +181,7 @@ V.settings=()=>{const s=S.s,ck=(n,l,on)=>`<label><input type="checkbox" name="${
 const TABS=[['overview','Overview','home'],['profile','My Profile','user'],['edit','Edit Profile','edit'],['prefs','Partner Preferences','heart'],['gallery','Photo Gallery','image'],['membership','Membership Details','card'],['settings','Settings','sliders']];
 const q=new URLSearchParams(location.hash.split('?')[1]||'');
 let tab=q.get('tab');if(!TABS.some(t=>t[0]==tab))tab='overview';
-const draw=(t)=>{tab=t||tab;root.innerHTML=`<div class="dash"><div class="side" role="navigation" aria-label="Profile sections">${TABS.map(([k,l,i])=>`<a href="myprofile.html?tab=${k}"${k==tab?' class="on" aria-current="page"':''}>${svg(i)}${l}</a>`).join('')}</div><div class="dpanel">${V[tab]()}</div></div>`;FLASH=''};
+const draw=(t)=>{tab=t||tab;syncFromUser();root.innerHTML=`<div class="dash"><div class="side" role="navigation" aria-label="Profile sections">${TABS.map(([k,l,i])=>`<a href="myprofile.html?tab=${k}"${k==tab?' class="on" aria-current="page"':''}>${svg(i)}${l}</a>`).join('')}</div><div class="dpanel">${V[tab]()}</div></div>`;FLASH=''};
 
 /* ---- Dialog: preview, photo zoom, delete confirmation ---- */
 const dlg=document.createElement('dialog');dlg.id='up-dlg';dlg.setAttribute('aria-labelledby','up-dlg-t');$('#app').appendChild(dlg);
@@ -198,7 +191,7 @@ dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();else if(e.target.
 const openPreview=()=>{const d=S.d,m=mainPhoto();
  show(`<h3 id="up-dlg-t">Profile preview</h3><p>This is how other members see your profile in search results.</p>
  <article class="pc up-pv"><div class="shot">${m?`<img src="${esc(m.src)}" alt="Profile photograph preview">`:'<div class="ph">Photo not added</div>'}<span class="tag">${esc(d.mar||'Marital status not added')}</span></div>
- <div class="body"><div class="head"><h3>${esc(S.mid)}</h3><b>${ageOf(d.dob)||'-'} yrs, ${esc(d.height||'-')}</b></div><ul><li>${svg('edu')}${esc(d.qual||'Education not added')}</li><li>${svg('job')}${esc(d.job||'Occupation not added')}</li><li>${svg('pin')}${esc(d.loc||'Location not added')}</li></ul></div></article>
+ <div class="body"><div class="head"><h3>${esc(U.pid)}</h3><b>${ageOf(d.dob)||'-'} yrs, ${esc(d.height||'-')}</b></div><ul><li>${svg('edu')}${esc(d.qual||'Education not added')}</li><li>${svg('job')}${esc(d.job||'Occupation not added')}</li><li>${svg('pin')}${esc(d.loc||'Location not added')}</li></ul></div></article>
  <p class="up-note">Name, family and contact details stay hidden until a member adds a plan.</p><div class="up-dlgacts">${closeBtn}</div>`)};
 const openZoom=id=>{const p=S.photos.find(x=>x.id==id);if(!p)return;const main=p==mainPhoto();
  show(`<h3 id="up-dlg-t">Photo preview</h3><p>${main?'<span class="badge gold">Main photo</span> ':''}${p.pv?`<span class="badge">${svg('lock')}Private, shown only to members you accept</span>`:'<span class="badge">Visible to members</span>'}</p><img class="big" src="${esc(p.src)}" alt="Photo of ${esc(S.d.name)}"><div class="up-dlgacts">${closeBtn}</div>`,true)};
@@ -258,14 +251,15 @@ root.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.count
 root.addEventListener('submit',e=>{const f=e.target;if(!f.classList.contains('up-form'))return;e.preventDefault();const v=vals(f);
  if(f.id=='up-edit'){const er=vEdit(v),n=Object.keys(er).length;mark(f,er,'f');
   if(n){msg('Please fix the '+n+' highlighted field'+(n>1?'s':'')+' and save again.',false);return}
-  Object.assign(S.d,v);
+  const sh={};for(const k in SHARED)sh[SHARED[k]]=v[k];const r=GM.update(sh);if(r.error){msg(r.error,false);return}
+  Object.assign(S.d,v);syncFromUser();
   if(pending){const m=mainPhoto();if(m)m.src=pending;else{const id='u'+Date.now();S.photos.push({id,src:pending,pv:false});S.main=id}pending=null}
-  msg(save()?'Changes saved. This is a demo, so they stay in this browser tab only.':'Changes applied, but your browser would not keep them after you leave this page.',true)}
+  msg(save()?'Changes saved. They are kept in this browser.':'Changes applied, but your browser would not keep them after you leave this page.',true)}
  else if(f.id=='up-prefs'){const er=vPrefs(v),n=Object.keys(er).length;mark(f,er,'p');
   if(n){msg('Please fix the '+n+' highlighted field'+(n>1?'s':'')+' and save again.',false);return}
-  Object.assign(S.p,v);msg(save()?'Preferences saved. This is a demo, so they stay in this browser tab only.':'Preferences applied, but your browser would not keep them after you leave this page.',true)}
+  Object.assign(S.p,v);msg(save()?'Preferences saved. They are kept in this browser.':'Preferences applied, but your browser would not keep them after you leave this page.',true)}
  else if(f.id=='up-set'){const fd=new FormData(f);S.s={vis:fd.get('vis')=='accepted'?'accepted':'all',hide:fd.has('hide'),pv:fd.has('pv'),email:fd.has('email'),sms:fd.has('sms'),tips:fd.has('tips')};
-  msg(save()?'Settings saved. This is a demo, so they stay in this browser tab only.':'Settings applied, but your browser would not keep them after you leave this page.',true)}
+  msg(save()?'Settings saved. They are kept in this browser.':'Settings applied, but your browser would not keep them after you leave this page.',true)}
 });
 
 draw();

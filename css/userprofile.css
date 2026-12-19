@@ -1,10 +1,13 @@
 /* My Profile (frontend only, sample data). Reuses the site's colours, type, buttons and the .dash / .side / .dpanel layout from style.css. */
 
-/* Profile icon at the top left of the nav, on every page */
-.pfico{display:inline-flex;align-items:center;justify-content:center;align-self:center;order:1;flex:none;width:44px;height:44px;margin:0 0 0 2px;padding:0;background:#eef7f0;border:1px solid #D6A72C;border-radius:7px;color:#075329}
+/* Profile icon at the top right of the nav, on every page */
+.pfico{display:inline-flex;align-items:center;justify-content:center;align-self:center;order:3;flex:none;width:44px;height:44px;margin:0 0 0 6px;padding:0;background:#eef7f0;border:1px solid #D6A72C;border-radius:7px;color:#075329}
 .pfico svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .pfico:hover{background:#dff0e4}.pfico.on{background:#075329;color:#fff}
 .pfico:focus-visible{outline:2px solid #D6A72C;outline-offset:2px}
+
+@media(max-width:1100px){.pfico{margin-left:auto}header:has(.pfico) #menu{margin-left:6px}}
+.acct~.pfico{margin-left:6px}
 
 /* Overview hero */
 .up-hero{display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;align-items:start;background:#FFF9E8;border:1px solid #eadfb9;border-top:4px solid #D6A72C;padding:20px}
@@ -84,3 +87,5 @@
 
 @media(max-width:900px){.up-hero{grid-template-columns:200px minmax(0,1fr)}.up-gal,.up-plan{grid-template-columns:1fr}.up-gal .up-gmain{max-width:340px}}
 @media(max-width:600px){.up-hero{grid-template-columns:1fr}.up-hero .up-pic{max-width:240px}.up-ephoto{grid-template-columns:1fr}.up-ephoto .up-photo{max-width:150px}.up-dpanel-pad{padding:14px}}
+
+.up-tile>.up-noph{width:100%;aspect-ratio:4/5;background:#e8eee5}.up-pad{padding:8px 10px;margin:0}
