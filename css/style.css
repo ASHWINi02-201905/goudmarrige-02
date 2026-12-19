@@ -371,3 +371,30 @@ section:has(#view[data-k="profile"]){padding-block:4px 16px}
 .profile .box .pbtn{margin-top:10px}
 @media(max-width:700px){.lockbox>div{grid-template-columns:1fr}.lockbox>div .btn{grid-column:1;grid-row:auto;margin-top:8px}}
 .box .profile-plans .plancard{padding-top:38px}.plancard .rec{top:7px}
+/* Fit the profile page to the screen height (quick bar is fixed at the bottom) */
+@media(min-width:901px){
+.profile .card.pside img,.profile .card.pside .ph{height:clamp(110px,calc(100vh - 440px),300px)}
+}
+@media(min-width:901px) and (max-height:780px){
+main>.title:has(+ .quick + section #view[data-k="profile"]){padding-top:6px}
+main>.title:has(+ .quick + section #view[data-k="profile"]) h1{font-size:1.5rem}
+section:has(#view[data-k="profile"]){padding-block:2px 8px}
+.pdet{padding:8px 16px 10px}.pdet h2{font-size:1.25rem;margin:0 0 2px}.pdet p{line-height:1.4;font-size:14px}
+.profile .box.pright{padding:10px 16px}
+.profile .lockbox{margin:0;padding:8px 14px}
+.lockico{width:32px!important;height:32px!important}
+.profile .lockbox b{font-size:1rem}.profile .lockbox p{font-size:14px}
+.lockbox .btn{padding:8px 14px!important}
+.box .profile-plans{margin:8px 0 2px!important}
+.box .profile-plans h2{font-size:1.1rem}
+.box .profile-plans .note{margin:0 0 8px;font-size:13px}
+.box .profile-plans .plancard{padding:34px 10px 10px}
+.box .profile-plans .plancard h3{font-size:1rem}
+.box .profile-plans .plancard .price{font-size:1.4rem;margin:0 0 6px}
+.box .profile-plans .plancard .btn{padding:7px 6px}
+.profile .box .pbtn{margin-top:6px}.profile .box .pbtn .btn{padding:7px 12px}
+}
+@media(min-width:901px) and (max-height:640px){
+.box .profile-plans .note{display:none}
+.box .profile-plans .plancard{padding-top:30px}
+}
