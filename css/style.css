@@ -184,3 +184,10 @@ header>a{order:1}header nav{order:2}.acct{order:3}#menu{order:4}
 .fitscreen .duo{flex:1;align-items:stretch}
 .fitscreen .duo .box{display:flex;flex-direction:column;justify-content:center}
 }
+
+/* Visit section: the map lives inside the "Our office" card */
+.visit .box.office{display:flex;flex-direction:column}
+.visit .office address{margin-bottom:12px}
+.visit .office iframe{display:block;width:100%;flex:1;min-height:260px;border:0}
+.visit .office .maplink{margin:10px 0 0}
+@media(min-width:901px){.visit{grid-template-columns:1.8fr 1fr 1fr}}
