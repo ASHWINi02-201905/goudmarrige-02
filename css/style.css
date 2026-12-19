@@ -482,3 +482,15 @@ main:has(.gate) section>.wrap{flex:1;display:flex;width:100%;max-width:none;marg
 .gate>.gate-note{margin:16px auto 0;font-size:14px;color:#52645a}
 @media(max-width:480px){.gate{padding:30px 16px 28px}.gate-act{flex-direction:column}.gate-act .btn{min-width:0}}
 #up-root:has(>.gate){flex:1;display:flex;width:100%}
+/* Login prompt: one centred column with even spacing */
+.gate{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:48px 20px 40px}
+.gate>*{margin-left:0;margin-right:0;text-align:center}
+.gate .gate-ico{margin:0 0 18px}
+.gate h2{margin:0 0 10px;line-height:1.2}
+.gate>p{width:100%;max-width:560px;margin:0 0 22px;line-height:1.6}
+.gate-pts{margin:0 0 26px;justify-content:center}
+.gate-act{margin:0;justify-content:center}
+.gate>.gate-act:not(.gate-pts+.gate-act){margin-top:4px}
+.gate .gate-act .btn{width:190px;min-width:0;padding:0 16px}
+.gate>.gate-note{margin:16px 0 0;max-width:none}
+@media(max-width:480px){.gate .gate-act{width:100%;max-width:320px}.gate .gate-act .btn{width:100%}}
