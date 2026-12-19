@@ -430,3 +430,22 @@ section:has(#view[data-k="profile"]){flex:1;display:flex;padding-bottom:64px!imp
 .profile .box.pright .profile-plans .plancard .price{font-size:clamp(1.6rem,3.6vh,2.4rem)}
 .profile .box.pright .profile-plans .plancard h3{font-size:clamp(1.05rem,2.4vh,1.5rem)}
 }
+/* Registration form: one stacked column, label above each field */
+.regform{max-width:720px;margin:0 auto;display:block;padding:26px 30px 24px;background:#fff;border-radius:12px;box-shadow:0 2px 14px #07532918}
+.regform .rf-h{margin:22px 0 12px;padding-bottom:6px;border-bottom:2px solid #D6A72C;font-size:1.05rem;color:#075329;text-transform:none}
+.regform .rf-h:first-child{margin-top:0}
+.regform .rf-f{display:block;margin:0 0 16px;font-weight:600;color:#183B27}
+.regform .rf-f>span{display:block;margin:0 0 6px;font-size:15px}
+.regform .rf-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.regform .rf-row>.rf-f,.regform .rf-row>.rf-s{margin:0 0 16px}
+.regform .rf-f>.rf-row>.rf-s{margin:0}
+.regform .rf-s{display:block;margin:0}
+.regform input:not([type=hidden]),.regform select{display:block;width:100%;height:48px;box-sizing:border-box;padding:0 14px;font:inherit;font-weight:400;color:#183B27;background:#fff;border:2px solid #b9cfc0;border-radius:10px;outline:none;transition:border-color .15s,box-shadow .15s}
+.regform select{font-weight:500}
+.regform input::placeholder{color:#8a9a90}
+.regform input:focus,.regform select:focus{border-color:#075329;box-shadow:0 0 0 3px #07532922}
+.regform input:user-invalid,.regform select:user-invalid{border-color:#b3261e}
+.regform .btn{width:100%;height:50px;margin-top:6px;border-radius:10px;font-size:1.05rem}
+.regform .rf-login{margin:14px 0 0;text-align:center}
+.regform .done{margin:12px 0 0}
+@media(max-width:640px){.regform{padding:20px 16px}.regform .rf-row{grid-template-columns:1fr;gap:0}.regform .rf-f>.rf-row{gap:10px}}
