@@ -168,3 +168,19 @@ header>a{order:1}header nav{order:2}.acct{order:3}#menu{order:4}
 .fitscreen .pcard{padding:clamp(8px,1.6vh,16px) 14px;gap:clamp(2px,.7vh,6px)}.fitscreen .pcard h3{font-size:clamp(1.05rem,2.4vh,1.2rem)}
 .fitscreen .ico{width:clamp(30px,5vh,44px);height:clamp(30px,5vh,44px)}.fitscreen .ico svg{width:clamp(18px,3vh,24px);height:clamp(18px,3vh,24px)}
 }
+
+/* About page: no gold borders; cards touch the screen edges and fill the first screen, with only a 2px gap between them */
+.fitscreen .box,.fitscreen .pcard,.fitscreen .duo .box{border:0;box-shadow:none}
+.fitscreen .ico{border:0}
+.fitscreen .wrap{padding-inline:0}
+.fitscreen section>.wrap>h2,.fitscreen section>.wrap>p,.fitscreen .duo h2{padding-inline:clamp(8px,1vw,14px)}
+.fitscreen .grid,.fitscreen .duo{gap:2px}
+@media(min-width:901px){
+.fitscreen{justify-content:flex-start;gap:2px}
+.fitscreen>section:not(.duo){flex:1;display:flex;flex-direction:column}
+.fitscreen>section:not(.duo)>.wrap{flex:1;display:flex;flex-direction:column}
+.fitscreen .grid{flex:1}
+.fitscreen .pcard{justify-content:center}
+.fitscreen .duo{flex:1;align-items:stretch}
+.fitscreen .duo .box{display:flex;flex-direction:column;justify-content:center}
+}
