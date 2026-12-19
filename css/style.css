@@ -338,3 +338,6 @@ section:has(#view[data-k="profile"]){padding-top:8px}
 main>.title:has(+ .quick + section #view[data-k="profile"]){padding-bottom:0}
 main>.title:has(+ .quick + section #view[data-k="profile"]) h1{margin:0 0 6px}
 .box .profile-plans{margin:18px 0 6px!important}.profile .box .pbtn{margin-top:12px}
+/* Locked notice below the profile details */
+.prow{grid-template-columns:1fr;gap:12px;align-items:start}
+.prow .pinfo p{line-height:1.6}
