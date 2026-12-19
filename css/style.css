@@ -158,3 +158,13 @@ header>a{order:1}header nav{order:2}.acct{order:3}#menu{order:4}
 .fitscreen .duo .box p{margin:0 0 clamp(2px,.8vh,8px)}.fitscreen .duo .box p:last-child{margin:0}
 .fitscreen .cta{margin:0}
 }
+/* About cards: equal rectangles with an icon tile, gold top edge, centred text */
+.pcard{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;gap:6px;border:1px solid #eadfb9;border-top:4px solid #D6A72C;box-shadow:0 2px 10px #07532914;padding:16px 14px}
+.pcard h3{margin:0;font-size:1.2rem}.pcard p{margin:0}
+.ico{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;background:#eef7f0;border:1px solid #D6A72C;flex:none}
+.ico svg{width:24px;height:24px;fill:none;stroke:#075329;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.duo .box{border:1px solid #eadfb9;border-top:4px solid #D6A72C;box-shadow:0 2px 10px #07532914}
+@media(min-width:901px){
+.fitscreen .pcard{padding:clamp(8px,1.6vh,16px) 14px;gap:clamp(2px,.7vh,6px)}.fitscreen .pcard h3{font-size:clamp(1.05rem,2.4vh,1.2rem)}
+.fitscreen .ico{width:clamp(30px,5vh,44px);height:clamp(30px,5vh,44px)}.fitscreen .ico svg{width:clamp(18px,3vh,24px);height:clamp(18px,3vh,24px)}
+}
