@@ -29,15 +29,6 @@ const IC={
 const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[k]}"/></svg>`;
 const PAGE=(location.hash.slice(1)||'index').split('?')[0];
 
-/* ---- Profile icon at the top right of the nav, on every page ---- */
-(()=>{
- const hd=document.querySelector('header');if(!hd||hd.querySelector('.pfico'))return;
- const a=document.createElement('a');a.className='pfico'+(PAGE=='myprofile'?' on':'');
- a.setAttribute('href','myprofile.html');a.setAttribute('aria-label','My profile');a.title='My profile';
- if(PAGE=='myprofile')a.setAttribute('aria-current','page');
- a.innerHTML=svg('user');hd.appendChild(a);
-})();
-
 const root=$('#up-root');if(!root)return;
 
 /* ---- The signed-in member (read from the site's existing account in js/account.js) ---- */

@@ -96,7 +96,7 @@ const mountNav=()=>{
  if(hd&&!hd.querySelector('.acct')){
   const first=esc(u.name.split(/\s+/)[0].slice(0,14)),L=(h,i,t)=>`<a href="${h}">${svg(i)}${t}</a>`,d=GM.data();
   const div=document.createElement('div');div.className='acct';
-  div.innerHTML=`<button type="button" class="acct-btn" aria-haspopup="true" aria-expanded="false">${svg('user')}<span>Hi, ${first}</span>${svg('down')}</button>
+  div.innerHTML=`<div class="acct-pill"><a class="acct-ico" href="myprofile.html" aria-label="My profile" title="My profile">${svg('user')}</a><button type="button" class="acct-btn" aria-haspopup="true" aria-expanded="false"><span>Hi, ${first}</span>${svg('down')}</button></div>
   <div class="acct-menu" hidden><div class="who"><b>${esc(u.name)}</b><small>${esc(u.pid)}</small></div>
   ${L('account.html','home','Dashboard')}${L('account.html?tab=profile','user','My profile (edit)')}${L('account.html?tab=interests','heart','Interests ('+d.interests.length+')')}${L('account.html?tab=requests','phone','Contact requests ('+d.requests.length+')')}${L('account.html?tab=shortlist','star','Shortlist ('+d.shortlist.length+')')}${L('account.html?tab=membership','card','Membership')}${L('account.html?tab=settings','lock','Settings and delete')}
   <button type="button" data-logout>${svg('out')}Logout</button></div>`;
