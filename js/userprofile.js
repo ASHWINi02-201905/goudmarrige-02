@@ -238,7 +238,7 @@ const readImg=(file,max=720)=>new Promise((res,rej)=>{
 let pending=null;
 
 /* ---- Events (one set, on the page root) ---- */
-const hl=el=>{if(!el)return;el.scrollIntoView({block:'center',behavior:'smooth'});try{el.focus({preventScroll:true})}catch(x){}const t=el.closest('label')||el;t.classList.add('up-hl');setTimeout(()=>t.classList.remove('up-hl'),2200)};
+const hl=el=>{if(!el)return;el.scrollIntoView({block:'center',behavior:'smooth'});try{el.focus({preventScroll:true})}catch(x){}};
 /* Profile tips row: slides by itself, pauses on hover, and can be dragged with the mouse (touch uses normal swipe) */
 let tdrag=null,tmoved=false;const RM=matchMedia('(prefers-reduced-motion:reduce)');
 const wrapX=(c,v)=>{const h=c.scrollWidth/2;return h>0?((v%h)+h)%h:v};

@@ -149,8 +149,6 @@
 .up-pill:focus-visible{outline:3px solid #D6A72C;outline-offset:2px}
 .up-still .up-dup,.up-todowrap.up-still .up-dup{display:none}
 @media(prefers-reduced-motion:reduce){.up-dup{display:none}}
-label.up-hl,.up-add.up-hl{animation:up-flash 2.2s ease-out}
-@keyframes up-flash{0%,60%{background:#fff3c4;box-shadow:0 0 0 4px #D6A72C}100%{background:transparent;box-shadow:0 0 0 0 #D6A72C00}}
 
 /* No borders on any button, also when clicked. Light fill keeps outline-style buttons visible. Keyboard focus keeps a ring for accessibility. */
 .btn,button,input[type=button],input[type=submit],input[type=reset],.acct-btn,.pfico,.up-pill,.btn.bad,.btn.alt{border:0!important}
@@ -162,3 +160,5 @@ label.up-hl,.up-add.up-hl{animation:up-flash 2.2s ease-out}
 *:focus,*:focus-within,*:focus-visible{outline:none}
 input:focus:not([aria-invalid=true]),select:focus:not([aria-invalid=true]),textarea:focus:not([aria-invalid=true]),.up-form .dform input:focus:not([aria-invalid=true]),.up-form .dform select:focus:not([aria-invalid=true]),.up-form .dform textarea:focus:not([aria-invalid=true]){outline:none!important;border-color:#bbb!important;box-shadow:none}
 .up-add:focus-within,.up-zoom:focus-visible,a:focus,a:focus-visible,summary:focus,[tabindex]:focus{outline:none!important}
+
+.up-hl,label.up-hl,.up-add.up-hl{animation:none!important;background:none!important;box-shadow:none!important;outline:none!important}
