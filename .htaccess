@@ -1,0 +1,6 @@
+# Always re-check pages, styles and scripts so visitors see updates right away (Apache hosts)
+<IfModule mod_headers.c>
+<FilesMatch "\.(html|css|js|php)$">
+Header set Cache-Control "no-cache, must-revalidate"
+</FilesMatch>
+</IfModule>
