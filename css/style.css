@@ -349,3 +349,25 @@ main>.title:has(+ .quick + section #view[data-k="profile"]) h1{margin:0 0 6px}
 .pdet h2{margin:0 0 8px}
 .pdet p{margin:0;line-height:1.7}
 .profile .box.pright .lockbox:first-child{margin-top:0}
+
+/* One-screen profile page */
+main>.title:has(+ .quick + section #view[data-k="profile"]){padding-top:12px}
+main>.title:has(+ .quick + section #view[data-k="profile"]) h1{font-size:clamp(1.6rem,4.2vh,2.2rem);margin:0 0 4px}
+section:has(#view[data-k="profile"]){padding-block:4px 16px}
+.profile .card.pside img,.profile .card.pside .ph{height:clamp(170px,34vh,300px)}
+.pdet{padding:12px 18px 14px}
+.pdet h2{font-size:1.5rem;margin:0 0 4px}
+.pdet p{line-height:1.55}
+.profile .box.pright{padding:16px 20px}
+.lockbox>div{display:grid;grid-template-columns:1fr auto;column-gap:16px;align-items:center}
+.lockbox>div b,.lockbox>div p{grid-column:1}
+.lockbox>div p{margin:0}
+.lockbox>div .btn{grid-column:2;grid-row:1/3;white-space:nowrap}
+.box .profile-plans{margin:12px 0 4px!important}
+.box .profile-plans .plans{gap:12px}
+.box .profile-plans .plancard{padding:30px 12px 12px}
+.box .profile-plans .plancard h3{font-size:1.05rem;margin:0}
+.box .profile-plans .plancard .price{font-size:1.6rem;margin:2px 0 10px}
+.profile .box .pbtn{margin-top:10px}
+@media(max-width:700px){.lockbox>div{grid-template-columns:1fr}.lockbox>div .btn{grid-column:1;grid-row:auto;margin-top:8px}}
+.box .profile-plans .plancard{padding-top:38px}.plancard .rec{top:7px}
