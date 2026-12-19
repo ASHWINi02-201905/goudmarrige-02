@@ -157,3 +157,8 @@ label.up-hl,.up-add.up-hl{animation:up-flash 2.2s ease-out}
 .btn.alt,.acct-btn{background:#eef7f0}.btn.alt:hover,.acct-btn:hover{background:#dff0e4}
 .btn:focus,button:focus,input[type=button]:focus,input[type=submit]:focus,input[type=reset]:focus,.acct-btn:focus,.pfico:focus,.up-pill:focus,.btn:active,button:active{outline:none!important;box-shadow:none}
 .btn:focus-visible,button:focus-visible,.acct-btn:focus-visible,.pfico:focus-visible,.up-pill:focus-visible{outline:2px solid #D6A72C!important;outline-offset:2px}
+
+/* No orange focus frame on any element. A box you click gets a soft tint instead, error boxes keep their red border. */
+*:focus,*:focus-within,*:focus-visible{outline:none}
+input:focus:not([aria-invalid=true]),select:focus:not([aria-invalid=true]),textarea:focus:not([aria-invalid=true]),.up-form .dform input:focus:not([aria-invalid=true]),.up-form .dform select:focus:not([aria-invalid=true]),.up-form .dform textarea:focus:not([aria-invalid=true]){outline:none!important;border-color:#bbb!important;box-shadow:none;background-color:#fffdf3}
+.up-add:focus-within,.up-zoom:focus-visible,a:focus,a:focus-visible,summary:focus,[tabindex]:focus{outline:none!important}
