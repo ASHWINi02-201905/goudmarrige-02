@@ -175,7 +175,7 @@ const VIEWS={
 
 const render=()=>{
  const V=$('#acct-view');if(!V)return;const u=GM.user();
- if(!u){V.innerHTML='<div class="box"><h2>Please login</h2><p>Login to see your profile, interests and requests.</p><p><a class="btn" href="login.html?next=account">Login</a> <a class="btn alt" href="register.html?next=account">Register free</a></p></div>';return}
+ if(!u){V.innerHTML='<div class="gate"><span class="gate-ico">'+svg('user')+'</span><h2>Please login</h2><p>Login to see your profile, interests and requests.</p><div class="gate-act"><a class="btn" href="login.html?next=account">Login</a><a class="btn alt" href="register.html?next=account">Register free</a></div></div>';return}
  const t=hashQ().get('tab'),tab=TABS.some(x=>x[0]==t)?t:'overview',d=GM.data(),n={interests:d.interests.length,requests:d.requests.length,shortlist:d.shortlist.length};
  V.innerHTML=`<div class="dash"><div class="side" aria-label="Account sections">${TABS.map(([k,l,i])=>`<a href="account.html?tab=${k}" class="${k==tab?'on':''}">${svg(i)}${l}${n[k]?`<span class="count">${n[k]}</span>`:''}</a>`).join('')}<a href="#logout" data-logout>${svg('out')}Logout</a></div><div class="dpanel">${VIEWS[tab](u,d)}</div></div>`;
 };
