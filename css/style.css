@@ -328,3 +328,13 @@ footer .ft-bar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wra
 .plancard .rec{top:8px;font-size:11px;padding:3px 12px}
 .box .profile-plans{padding:0!important}.profile .box .pbtn{margin-top:4px}
 .box .profile-plans{margin-top:16px!important}
+
+/* Details beside the locked notice, less space above the box */
+.prow{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center}
+.prow .pinfo p{margin:0;line-height:1.7}
+.prow .lockbox{margin:0}
+@media(max-width:700px){.prow{grid-template-columns:1fr;gap:10px}}
+section:has(#view[data-k="profile"]){padding-top:8px}
+main>.title:has(+ .quick + section #view[data-k="profile"]){padding-bottom:0}
+main>.title:has(+ .quick + section #view[data-k="profile"]) h1{margin:0 0 6px}
+.box .profile-plans{margin:18px 0 6px!important}.profile .box .pbtn{margin-top:12px}
