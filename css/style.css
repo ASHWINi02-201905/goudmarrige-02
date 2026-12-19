@@ -507,3 +507,11 @@ main:has(.gate) section>.wrap{flex:1;display:flex;width:100%;max-width:none;marg
 .gate>p:not(.gate-note){font-size:18px}.gate>.gate-note{font-size:16px}@media(max-width:560px){.gate>p:not(.gate-note){font-size:16px}}
 .gate>p:not(.gate-note){font-size:17.5px;text-wrap:wrap;white-space:normal}
 .gate>p:not(.gate-note){font-size:17px}
+/* One "My Profile" item: link to the profile page + account menu */
+.acct-pill .acct-link{display:flex;align-items:center;gap:8px;padding:8px 6px 8px 12px;color:#075329;font-weight:700;font-size:14px;white-space:nowrap}
+.acct-pill .acct-link:hover{background:#dff0e4}
+.acct-pill .acct-btn,.acct-pill .acct-btn:hover,.acct-pill .acct-btn:focus{padding:8px 10px 8px 4px}
+.acct-pill .acct-btn span{display:none}
+.acct-menu::before{content:"";position:absolute;left:0;right:0;top:-9px;height:9px}
+@media(hover:hover) and (min-width:1101px){.acct:hover .acct-menu[hidden]{display:block}}
+@media(max-width:520px){.acct-pill .acct-link span{display:none}.acct-pill .acct-link{padding:8px 4px 8px 10px}}

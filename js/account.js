@@ -94,14 +94,13 @@ const goto=h=>{if(location.hash.slice(1)==h)location.reload();else location.hash
 const mountNav=()=>{
  const u=GM.user(),hd=document.querySelector('header');
  const mn=hd&&hd.querySelector('nav');
- if(mn&&!mn.querySelector('a[href="myprofile.html"]')){const a=document.createElement('a');a.href='myprofile.html';a.textContent='My Profile';if(location.hash.slice(1).split('?')[0]=='myprofile')a.className='on';mn.append(a)}
- if(!u)return;
+ if(!u){if(mn&&!mn.querySelector('a[href="myprofile.html"]')){const a=document.createElement('a');a.href='myprofile.html';a.textContent='My Profile';if(location.hash.slice(1).split('?')[0]=='myprofile')a.className='on';mn.append(a)}return}
  if(hd&&!hd.querySelector('.acct')){
   const first=esc(u.name.split(/\s+/)[0].slice(0,14)),L=(h,i,t)=>`<a href="${h}">${svg(i)}${t}</a>`,d=GM.data();
   const div=document.createElement('div');div.className='acct';
-  div.innerHTML=`<div class="acct-pill"><button type="button" class="acct-btn" aria-haspopup="true" aria-expanded="false"><span>Hi, ${first}</span>${svg('down')}</button></div>
+  div.innerHTML=`<div class="acct-pill"><a class="acct-link" href="myprofile.html">${svg('user')}<span>My Profile</span></a><button type="button" class="acct-btn" aria-haspopup="true" aria-expanded="false" aria-label="Account menu">${svg('down')}</button></div>
   <div class="acct-menu" hidden><div class="who"><b>${esc(u.name)}</b><small>${esc(u.pid)}</small></div>
-  ${L('myprofile.html','user','My Profile')}${L('account.html','home','Dashboard')}${L('account.html?tab=interests','heart','Interests ('+d.interests.length+')')}${L('account.html?tab=requests','phone','Contact requests ('+d.requests.length+')')}${L('account.html?tab=shortlist','star','Shortlist ('+d.shortlist.length+')')}${L('account.html?tab=membership','card','Membership')}${L('account.html?tab=settings','lock','Settings and delete')}
+  ${L('account.html','home','Dashboard')}${L('account.html?tab=interests','heart','Interests ('+d.interests.length+')')}${L('account.html?tab=requests','phone','Contact requests ('+d.requests.length+')')}${L('account.html?tab=shortlist','star','Shortlist ('+d.shortlist.length+')')}${L('account.html?tab=membership','card','Membership')}${L('account.html?tab=settings','lock','Settings and delete')}
   <button type="button" data-logout>${svg('out')}Logout</button></div>`;
   hd.insertBefore(div,hd.querySelector('#menu'));
  }
