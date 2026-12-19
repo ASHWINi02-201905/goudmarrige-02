@@ -141,3 +141,20 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 @media(max-width:340px){nav.quick a{font-size:11px}}
 header>a{order:1}header nav{order:2}.acct{order:3}#menu{order:4}
 @media(max-width:600px){.acct-btn span{display:none}.acct-btn{padding:8px 9px}.acct{margin-right:4px}}
+/* About page: Our purpose, How it works and What we value fit the first screen; the two lower boxes sit side by side */
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:stretch}
+.duo>div{display:flex;flex-direction:column}.duo .box{flex:1}.duo .box p{margin:0 0 8px}.duo .box p:last-child{margin:0}
+.cta{text-align:center}
+@media(max-width:700px){.duo{grid-template-columns:1fr}}
+@media(min-width:901px){
+.fitscreen{display:flex;flex-direction:column;justify-content:space-evenly;min-height:calc(100vh - 88px - 64px);min-height:calc(100svh - 88px - 64px)}
+.fitscreen .title{padding:clamp(12px,2vh,20px) 18px clamp(6px,1.2vh,12px);border-bottom:0}
+.fitscreen .title h1{margin:0;font-size:clamp(1.8rem,4.6vh,2.6rem);line-height:1.15}.fitscreen .title p{margin:2px 0 0}
+.fitscreen section{padding-block:0}
+.fitscreen h2{font-size:clamp(1.25rem,3.2vh,1.7rem);margin:0 0 clamp(4px,1vh,8px)}
+.fitscreen section>.wrap>p{margin:0 0 clamp(6px,1.4vh,12px)}
+.fitscreen .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.fitscreen .box{padding:clamp(8px,1.8vh,16px) 16px}.fitscreen .box h3{margin:0 0 4px;font-size:1.15rem}.fitscreen .box p{line-height:1.45}
+.fitscreen .duo .box p{margin:0 0 clamp(2px,.8vh,8px)}.fitscreen .duo .box p:last-child{margin:0}
+.fitscreen .cta{margin:0}
+}
