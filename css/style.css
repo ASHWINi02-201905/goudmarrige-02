@@ -220,3 +220,6 @@ header>a{order:1}header nav{order:2}.acct{order:3}#menu{order:4}
 
 /* About cards: same white in the middle, a little darker toward the four corners */
 .aboutfit .pcard,.aboutfit .duo .box,.aboutfit .vcard,.aboutfit .ocard{background:radial-gradient(farthest-corner at 50% 50%,#fff 55%,#e2ddcc 100%)}
+
+/* Every button: 7px rounded corners (overrides the global border-radius:0) */
+.btn,button,input[type=button],input[type=submit],input[type=reset],.acct-btn,input[type=file]::file-selector-button{border-radius:7px}
