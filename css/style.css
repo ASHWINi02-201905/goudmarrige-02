@@ -398,3 +398,6 @@ section:has(#view[data-k="profile"]){padding-block:2px 8px}
 .box .profile-plans .note{display:none}
 .box .profile-plans .plancard{padding-top:30px}
 }
+
+/* Footer starts below the first screen; it shows after scrolling */
+main:has(#view[data-k="profile"]){min-height:calc(100vh - var(--hh,88px))}
