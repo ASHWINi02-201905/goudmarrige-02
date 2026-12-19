@@ -449,3 +449,16 @@ section:has(#view[data-k="profile"]){flex:1;display:flex;padding-bottom:64px!imp
 .regform .rf-login{margin:14px 0 0;text-align:center}
 .regform .done{margin:12px 0 0}
 @media(max-width:640px){.regform{padding:20px 16px}.regform .rf-row{grid-template-columns:1fr;gap:0}.regform .rf-f>.rf-row{gap:10px}}
+/* Registration form: compact, plain borders, no colour accents */
+.regform{max-width:860px;padding:20px 24px 16px;box-shadow:0 1px 8px #0000001a}
+.regform .rf-f{margin:0 0 12px}
+.regform .rf-f>span{margin:0 0 4px;font-size:14px}
+.regform .rf-row{gap:12px}
+.regform .rf-row.r3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.regform .rf-row>.rf-f{margin:0 0 12px}
+.regform input:not([type=hidden]),.regform select{height:40px;padding:0 12px;border:1px solid #cfcfcf;border-radius:6px;box-shadow:none}
+.regform input:focus,.regform select:focus{border-color:#8f8f8f;box-shadow:none}
+.regform input:user-invalid,.regform select:user-invalid{border-color:#cfcfcf}
+.regform .btn{height:44px;margin-top:2px;border-radius:6px}
+.regform .rf-login{margin:10px 0 0;font-size:14px}
+@media(max-width:700px){.regform .rf-row,.regform .rf-row.r3{grid-template-columns:1fr;gap:0}}
