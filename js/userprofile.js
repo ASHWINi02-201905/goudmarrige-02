@@ -33,7 +33,7 @@ const root=$('#up-root');if(!root)return;
 
 /* ---- The signed-in member (read from the site's existing account in js/account.js) ---- */
 const U0=window.GM&&GM.user&&GM.user();
-if(!U0){root.innerHTML=`<div class="box"><h2>Please login</h2><p>Login to see and edit your profile, photos and partner preferences.</p><p><a class="btn" href="login.html?next=myprofile">${svg('user')}Login</a> <a class="btn alt" href="register.html?next=myprofile">${svg('plus')}Register free</a></p></div>`;return}
+if(!U0){root.innerHTML=`<div class="gate"><span class="gate-ico">${svg('user')}</span><h2>Login to see your profile</h2><p>Sign in to view and edit your profile, add photos and set your partner preferences.</p><ul class="gate-pts"><li>${svg('edit')}Edit your details</li><li>${svg('image')}Add photos</li><li>${svg('heart')}Partner preferences</li></ul><div class="gate-act"><a class="btn" href="login.html?next=myprofile">${svg('user')}Login</a><a class="btn alt" href="register.html?next=myprofile">${svg('plus')}Register free</a></div><p class="gate-note">New here? Registration is free.</p></div>`;const fit=()=>{const h=document.querySelector('header');document.documentElement.style.setProperty('--hh',(h?h.offsetHeight:88)+'px')};fit();addEventListener('resize',fit);return}
 let U=U0;
 const KEY='gm_profile_'+U.uid;
 /* these profile fields are the same as the account's own fields, so the two always agree */

@@ -462,3 +462,23 @@ section:has(#view[data-k="profile"]){flex:1;display:flex;padding-bottom:64px!imp
 .regform .btn{height:44px;margin-top:2px;border-radius:6px}
 .regform .rf-login{margin:10px 0 0;font-size:14px}
 @media(max-width:700px){.regform .rf-row,.regform .rf-row.r3{grid-template-columns:1fr;gap:0}}
+
+/* Logged-out My Profile: centred login card filling the screen */
+main:has(.gate){display:flex;flex-direction:column;min-height:calc(100vh - var(--hh,88px))}
+main:has(.gate)>.title{display:none}
+main:has(.gate) .up-sect{flex:1;display:flex;align-items:center;justify-content:center;padding:24px 16px 80px}
+main:has(.gate) .up-sect>.wrap{width:100%;max-width:520px;margin:0}
+.gate{text-align:center;background:#fff;border-radius:14px;box-shadow:0 2px 16px #0000001a;padding:34px 32px 28px}
+.gate-ico{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 14px;border-radius:50%;background:#075329}
+.gate-ico svg{width:30px;height:30px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.gate h2{margin:0 0 8px;font-size:1.7rem}
+.gate>p{margin:0 auto 16px;max-width:400px}
+.gate-pts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 22px;padding:0;list-style:none}
+.gate-pts li{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:#f1f6f2;color:#075329;font-size:14px;font-weight:600}
+.gate-pts svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.gate-act{display:flex;gap:12px;justify-content:center}
+.gate-act .btn{flex:1;max-width:200px;justify-content:center;height:46px}
+.gate-note{margin:14px 0 0;font-size:14px;color:#52645a}
+@media(max-width:480px){.gate{padding:26px 18px 22px}.gate-act{flex-direction:column}.gate-act .btn{max-width:none}}
+.gate>.gate-note{margin:16px 0 0}
+main:has(.gate) .up-sect>.wrap{max-width:580px}
