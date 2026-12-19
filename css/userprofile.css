@@ -135,3 +135,13 @@
 /* Partner preferences: 9 fields in 3 rows x 3 columns, then Additional expectations full width */
 #up-prefs .dform{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:700px){#up-prefs .dform{grid-template-columns:1fr}}
+
+/* Make your profile stronger: one short row of options that scrolls sideways by itself (stops on hover or touch) */
+.up-todowrap{display:flex;width:max-content;animation:up-marq calc(var(--n,8)*3s) linear infinite}
+.up-todowrap:hover,.up-todowrap:focus-within,.up-todowrap:active{animation-play-state:paused}
+.up-still{animation:none}.up-still .up-dup{display:none}.up-todoclip{margin-top:8px}
+.up-todo{display:flex;flex:none;gap:10px;margin:0;padding:0 10px 0 0;list-style:none}
+.up-todo li{margin:0;padding:8px 16px;background:#FFF9E8;border:1px solid #D6A72C;border-radius:999px;color:#075329;font-weight:600;white-space:nowrap}
+@keyframes up-marq{to{transform:translateX(-50%)}}
+.up-todoclip{overflow:hidden}
+@media(prefers-reduced-motion:reduce){.up-todowrap{animation:none;width:auto}.up-dup{display:none}.up-todoclip{overflow-x:auto}.up-todo{flex-wrap:nowrap}}
