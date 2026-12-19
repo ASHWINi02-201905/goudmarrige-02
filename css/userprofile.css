@@ -64,7 +64,7 @@
 .up-thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
 .up-tools{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px}
 .up-tools .btn{padding:6px 4px;font-size:12.5px}.up-tools .full{grid-column:1/-1}
-.up-add{position:relative;display:grid;place-items:center;align-content:center;gap:6px;min-height:220px;border:2px dashed #D6A72C;background:#FFF9E8;color:#075329;font-weight:600;text-align:center;padding:12px;cursor:pointer}
+.up-add{position:relative;display:grid;place-items:center;align-content:center;gap:6px;aspect-ratio:4/5;border:2px dashed #D6A72C;background:#FFF9E8;color:#075329;font-weight:600;text-align:center;padding:12px;cursor:pointer}
 .up-add svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .up-add small{font-weight:400;color:#4a6355}
 .up-add:focus-within{outline:3px solid #075329}.up-add:hover{background:#f3e8c4}
@@ -107,3 +107,16 @@
 .up-side::-webkit-scrollbar{display:none}
 }
 @media(max-width:900px){.up-sideid{display:none}}
+
+/* Photo Gallery: bigger Add photo box that fills the space, plus Grid / List view */
+.up-morehd{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}.up-morehd h3{margin:0}
+.up-view{display:flex;gap:6px}.up-view .btn{padding:6px 12px;font-size:13px}.up-view .btn[aria-pressed=true]{background:#075329;color:#fff}
+.up-gal{align-items:stretch}.up-more{display:flex;flex-direction:column;min-width:0}.up-more .up-thumbs{flex:1}
+.up-add{font-size:1.15rem;gap:10px}.up-add svg{width:44px;height:44px}.up-add small{font-size:.9rem}
+.up-thumbs.up-empty{grid-template-columns:1fr}.up-thumbs.up-empty .up-add{aspect-ratio:auto;height:100%;min-height:420px}
+.up-thumbs.up-listv{grid-template-columns:1fr;gap:10px}
+.up-listv .up-tile{flex-direction:row;align-items:center}
+.up-listv .up-zoom{width:120px;flex:none}
+.up-listv .up-tools{flex:1;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));align-content:center}
+.up-listv .up-add{aspect-ratio:auto;min-height:130px}
+@media(max-width:600px){.up-listv .up-tile{flex-wrap:wrap}.up-listv .up-tools{width:100%}.up-thumbs.up-empty .up-add{min-height:300px}}

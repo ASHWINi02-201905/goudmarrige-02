@@ -16,6 +16,8 @@ const IC={
  eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6',
  lock:'M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4',
  plus:'M12 5v14M5 12h14',
+ grid:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
+ list:'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01',
  trash:'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13',
  check:'M5 13l4 4L19 7',
  x:'M6 6l12 12M18 6L6 18',
@@ -77,7 +79,7 @@ const dl=rows=>`<dl class="up-dl">${rows.map(([t,v,full])=>`<div${full?' class="
 const dob=()=>S.d.dob?fmtDate(S.d.dob):'';
 
 /* ---- Screens ---- */
-let FLASH='';
+let FLASH='',GVIEW='grid';
 const flash=()=>{const f=FLASH;FLASH='';return f?`<div class="up-msg up-ok" role="status">${esc(f)}</div>`:''};
 
 const V={};
@@ -155,7 +157,7 @@ V.gallery=()=>{const m=mainPhoto(),rest=S.photos.filter(p=>p!==m),full=S.photos.
  return `<h2>Photo Gallery</h2><p>You have ${S.photos.length} of 8 photos. Photos marked <span class="badge">${svg('lock')}Private</span> are shown only to members you accept. Your main photo is always visible.</p>
  <div class="up-msg${FLASH?' up-ok':''}" id="up-msg" role="alert">${esc(FLASH)}</div>
  <div class="up-gal"><div class="up-gmain"><h3>Main photo</h3>${m?tile(m,true,0):`<div class="up-tile"><div class="up-noph" role="img" aria-label="No main photo yet">${svg('user')}</div><p class="up-note up-pad">No main photo yet. Add your first photo and it becomes your main photo.</p></div>`}</div>
- <div><h3>More photos (${rest.length})</h3><div class="up-thumbs">${rest.map((p,i)=>tile(p,false,i+2)).join('')}
+ <div class="up-more"><div class="up-morehd"><h3>More photos (${rest.length})</h3><div class="up-view" role="group" aria-label="Photo view"><button type="button" class="btn alt" data-up="gview" data-id="grid" aria-pressed="${GVIEW=='grid'}">${svg('grid')}Grid</button><button type="button" class="btn alt" data-up="gview" data-id="list" aria-pressed="${GVIEW=='list'}">${svg('list')}List</button></div></div><div class="up-thumbs ${GVIEW=='list'?'up-listv':''} ${rest.length?'':'up-empty'}">${rest.map((p,i)=>tile(p,false,i+2)).join('')}
  ${full?'<p class="up-note">You have reached 8 photos. Delete one to add another.</p>':`<label class="up-add" for="up-addin">${svg('plus')}Add photo<small>JPG, PNG or WebP, up to 5 MB</small><input id="up-addin" class="vh" type="file" accept="image/jpeg,image/png,image/webp"></label>`}</div></div></div>
  <p class="up-note">Photos you add are saved in this browser only.</p>`};
 
@@ -236,7 +238,8 @@ let pending=null;
 
 /* ---- Events (one set, on the page root) ---- */
 root.addEventListener('click',e=>{const b=e.target.closest('[data-up]');if(!b)return;const a=b.dataset.up,id=b.dataset.id,p=S.photos.find(x=>x.id==id);
- if(a=='preview')openPreview();
+ if(a=='gview'){GVIEW=id=='list'?'list':'grid';draw()}
+ else if(a=='preview')openPreview();
  else if(a=='zoom')openZoom(id);
  else if(a=='del')confirmDel(id);
  else if(a=='main'&&p){S.main=id;p.pv=false;save();FLASH='Main photo changed.';draw()}
