@@ -46,7 +46,6 @@ const find=$('#find');if(find)find.onsubmit=e=>{e.preventDefault();const q=new U
 document.querySelectorAll('form.panel:not([data-auth])').forEach(f=>f.onsubmit=e=>{e.preventDefault();let m=f.querySelector('.done');if(!m){m=document.createElement('p');m.className='done';m.setAttribute('role','status');f.append(m)}m.textContent=f.dataset.msg});
 if(Q.get('plan')&&$('#msg'))$('#msg').value='I want to add the '+Q.get('plan')+' Membership plan.';
 const lk=$('#locked');if(lk&&Q.get('id')){lk.hidden=false;lk.textContent='Family and other details of profile '+Q.get('id')+' are locked. Add a plan below to see them.'}
-if($('#story')&&Q.get('s')){const n=+Q.get('s');if(n>0&&n<5){$('#story').innerHTML=`<img src="assets/images/stories/${n}.jpg" alt="Couple photograph"><p>A sample story. Add this couple's caption here.</p>`;$('#story').scrollIntoView()}}
 const V=$('#view');if(V){const k=V.dataset.k,p=all.find(x=>x.id==Q.get('id')),store=()=>{window.GM&&GM.user()&&GM.setShortlist(saved);};
 let paid=window.gmPaid||[];try{paid=window.GM&&GM.user()?GM.plans():JSON.parse(sessionStorage.gmPaid||'[]')}catch(e){}
 const open=p&&paid.includes({B:'girls',G:'boys',N:'nri'}[p.t]),plan=p&&`<a class="btn" href="membership.html?id=${p.id}">Add plan</a>`;
