@@ -181,7 +181,8 @@ V.settings=()=>{const s=S.s,ck=(n,l,on)=>`<label><input type="checkbox" name="${
 const TABS=[['overview','Overview','home'],['profile','My Profile','user'],['edit','Edit Profile','edit'],['prefs','Partner Preferences','heart'],['gallery','Photo Gallery','image'],['membership','Membership Details','card'],['settings','Settings','sliders']];
 const q=new URLSearchParams(location.hash.split('?')[1]||'');
 let tab=q.get('tab');if(!TABS.some(t=>t[0]==tab))tab='overview';
-const draw=(t)=>{tab=t||tab;syncFromUser();root.innerHTML=`<div class="dash"><div class="side" role="navigation" aria-label="Profile sections">${TABS.map(([k,l,i])=>`<a href="myprofile.html?tab=${k}"${k==tab?' class="on" aria-current="page"':''}>${svg(i)}${l}</a>`).join('')}</div><div class="dpanel">${V[tab]()}</div></div>`;FLASH=''};
+const sideId=()=>{const m=mainPhoto();return `<a class="up-sideid" href="myprofile.html?tab=gallery" aria-label="Profile photo and ID, open photo gallery">${m?`<img src="${esc(m.src)}" alt="Your profile photo">`:`<span class="up-avatar" role="img" aria-label="No profile photo yet">${svg('user')}</span>`}<b>${esc(S.d.name)}</b><small>${esc(U.pid)}</small></a>`};
+const draw=(t)=>{tab=t||tab;syncFromUser();root.innerHTML=`<div class="dash"><div class="side up-side" role="navigation" aria-label="Profile sections">${sideId()}${TABS.map(([k,l,i])=>`<a href="myprofile.html?tab=${k}"${k==tab?' class="on" aria-current="page"':''}>${svg(i)}${l}</a>`).join('')}</div><div class="dpanel">${V[tab]()}</div></div>`;FLASH=''};
 
 /* ---- Dialog: preview, photo zoom, delete confirmation ---- */
 const dlg=document.createElement('dialog');dlg.id='up-dlg';dlg.setAttribute('aria-labelledby','up-dlg-t');$('#app').appendChild(dlg);

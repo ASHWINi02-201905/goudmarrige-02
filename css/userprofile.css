@@ -89,3 +89,19 @@
 @media(max-width:600px){.up-hero{grid-template-columns:1fr}.up-hero .up-pic{max-width:240px}.up-ephoto{grid-template-columns:1fr}.up-ephoto .up-photo{max-width:150px}.up-dpanel-pad{padding:14px}}
 
 .up-tile>.up-noph{width:100%;aspect-ratio:4/5;background:#e8eee5}.up-pad{padding:8px 10px;margin:0}
+
+/* Compact page title so the menu starts high on the screen */
+.up-title{padding:12px 18px 6px}.up-title h1{margin:0;font-size:2rem}.up-title p{margin:0}
+.up-sect{padding-block:12px 24px}
+
+/* Profile menu: photo placeholder at the top left; on desktop the menu is sticky, as tall as the screen, and does not scroll with the page */
+.up-sideid{flex-direction:column;gap:4px;padding:18px 12px 14px!important;border-bottom:1px solid #eadfb9;text-align:center;align-items:center!important}
+.up-sideid:hover{background:none!important}
+.up-sideid img,.up-avatar{width:120px;height:150px;object-fit:cover;object-position:top;background:#e8eee5;display:grid;place-items:center;color:#075329}
+.up-avatar svg{width:56px;height:56px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.up-sideid b{font-size:1.1rem;color:#075329;overflow-wrap:anywhere}.up-sideid small{color:#4a6355;font-weight:400}
+@media(min-width:901px){
+.up-side{position:sticky;top:88px;height:calc(100vh - 88px - 64px);height:calc(100svh - 88px - 64px);padding:0;display:flex;flex-direction:column;overflow-y:auto;scrollbar-width:none}
+.up-side::-webkit-scrollbar{display:none}
+}
+@media(max-width:900px){.up-sideid{display:none}}
