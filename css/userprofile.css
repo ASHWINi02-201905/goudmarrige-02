@@ -136,12 +136,18 @@
 #up-prefs .dform{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:700px){#up-prefs .dform{grid-template-columns:1fr}}
 
-/* Make your profile stronger: one short row of options that scrolls sideways by itself (stops on hover or touch) */
-.up-todowrap{display:flex;width:max-content;animation:up-marq calc(var(--n,8)*3s) linear infinite}
-.up-todowrap:hover,.up-todowrap:focus-within,.up-todowrap:active{animation-play-state:paused}
-.up-still{animation:none}.up-still .up-dup{display:none}.up-todoclip{margin-top:8px}
-.up-todo{display:flex;flex:none;gap:10px;margin:0;padding:0 10px 0 0;list-style:none}
-.up-todo li{margin:0;padding:8px 16px;background:#FFF9E8;border:1px solid #D6A72C;border-radius:999px;color:#075329;font-weight:600;white-space:nowrap}
-@keyframes up-marq{to{transform:translateX(-50%)}}
-.up-todoclip{overflow:hidden}
-@media(prefers-reduced-motion:reduce){.up-todowrap{animation:none;width:auto}.up-dup{display:none}.up-todoclip{overflow-x:auto}.up-todo{flex-wrap:nowrap}}
+/* Make your profile stronger: one short row of buttons. It slides by itself, pauses on hover, drag it with the mouse; each button opens that field to fill */
+.up-todoclip{overflow-x:auto;overflow-y:hidden;margin-top:8px;scrollbar-width:none;cursor:grab;-webkit-overflow-scrolling:touch}
+.up-todoclip::-webkit-scrollbar{display:none}
+.up-todoclip.up-drag{cursor:grabbing;user-select:none}
+.up-todowrap{display:flex;width:max-content}
+.up-todo{display:flex;flex:none;gap:10px;margin:0;padding:2px 10px 6px 0;list-style:none}
+.up-todo li{margin:0}
+.up-pill{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;background:#FFF9E8;border:1px solid #D6A72C;border-radius:999px;color:#075329;font:inherit;font-weight:600;white-space:nowrap;cursor:pointer;box-shadow:0 1px 2px #07532922}
+.up-pill svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.up-pill:hover{background:#075329;color:#fff;border-color:#075329}
+.up-pill:focus-visible{outline:3px solid #D6A72C;outline-offset:2px}
+.up-still .up-dup,.up-todowrap.up-still .up-dup{display:none}
+@media(prefers-reduced-motion:reduce){.up-dup{display:none}}
+label.up-hl,.up-add.up-hl{animation:up-flash 2.2s ease-out}
+@keyframes up-flash{0%,60%{background:#fff3c4;box-shadow:0 0 0 4px #D6A72C}100%{background:transparent;box-shadow:0 0 0 0 #D6A72C00}}

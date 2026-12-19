@@ -85,7 +85,7 @@ const flash=()=>{const f=FLASH;FLASH='';return f?`<div class="up-msg up-ok" role
 
 const V={};
 V.overview=()=>{const d=S.d,m=mainPhoto(),p=pct(),miss=missing(),D=GM.data();
- const todo=[...(S.photos.length?[]:['Add a profile photo']),...miss.map(x=>'Add '+x.toLowerCase())];
+ const todo=[...(S.photos.length?[]:[['Add a profile photo','photo']]),...REQ.filter(([k])=>!String(S.d[k]||'').trim()).map(([k,l])=>['Add '+l.toLowerCase(),k])],pill=([l,k])=>`<li><button type="button" class="up-pill" data-up="todo" data-k="${k}">${svg('plus')}${esc(l)}</button></li>`;
  return `<h2>Overview</h2>${flash()}
  <div class="up-hero"><div class="up-pic">${pic(m,'up-photo','Profile photograph of '+d.name)}</div>
  <div><h2>${esc(d.name)}</h2>
@@ -95,7 +95,7 @@ V.overview=()=>{const d=S.d,m=mainPhoto(),p=pct(),miss=missing(),D=GM.data();
  <div class="up-acts"><a class="btn" href="myprofile.html?tab=edit">${svg('edit')}Edit Profile</a><button type="button" class="btn alt" data-up="preview">${svg('eye')}Preview Profile</button></div></div></div>
  <div class="stats"><a class="stat" href="account.html?tab=shortlist"><b>${D.shortlist.length}</b>Shortlisted</a><a class="stat" href="account.html?tab=interests"><b>${D.interests.length}</b>Interests sent</a><a class="stat" href="account.html?tab=requests"><b>${D.requests.length}</b>Contact requests</a><a class="stat" href="myprofile.html?tab=gallery"><b>${S.photos.length}</b>Photos in gallery</a></div>
  <h3>${todo.length?'Make your profile stronger':'Your profile is complete'}</h3>
- ${todo.length?`<div class="up-todoclip"><div class="up-todowrap${todo.length<5?' up-still':''}" style="--n:${todo.length}"><ul class="up-todo">${todo.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><ul class="up-todo up-dup" aria-hidden="true">${todo.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div><p><a class="btn" href="myprofile.html?tab=edit">${svg('edit')}Complete your profile</a></p>`:'<p>All sections are filled in. Members see a complete profile.</p>'}`};
+ ${todo.length?`<div class="up-todoclip"><div class="up-todowrap${todo.length<5?' up-still':''}" style="--n:${todo.length}"><ul class="up-todo">${todo.map(pill).join('')}</ul><ul class="up-todo up-dup" aria-hidden="true" inert>${todo.map(pill).join('')}</ul></div></div><p><a class="btn" href="myprofile.html?tab=edit">${svg('edit')}Complete your profile</a></p>`:'<p>All sections are filled in. Members see a complete profile.</p>'}`};
 
 const sec=(t,body)=>`<article class="up-sec"><div class="up-sech"><h3>${t}</h3><a class="btn alt" href="myprofile.html?tab=edit">${svg('edit')}Edit</a></div>${body}</article>`;
 V.profile=()=>{const d=S.d,p=S.p;
@@ -238,8 +238,21 @@ const readImg=(file,max=720)=>new Promise((res,rej)=>{
 let pending=null;
 
 /* ---- Events (one set, on the page root) ---- */
+const hl=el=>{if(!el)return;el.scrollIntoView({block:'center',behavior:'smooth'});try{el.focus({preventScroll:true})}catch(x){}const t=el.closest('label')||el;t.classList.add('up-hl');setTimeout(()=>t.classList.remove('up-hl'),2200)};
+/* Profile tips row: slides by itself, pauses on hover, and can be dragged with the mouse (touch uses normal swipe) */
+let tdrag=null,tmoved=false;const RM=matchMedia('(prefers-reduced-motion:reduce)');
+const wrapX=(c,v)=>{const h=c.scrollWidth/2;return h>0?((v%h)+h)%h:v};
+(function tick(){const c=root.querySelector('.up-todoclip');
+ if(c&&!tdrag&&!RM.matches&&!c.matches(':hover,:focus-within')){const w=c.firstElementChild;if(w&&!w.classList.contains('up-still')){c._x=wrapX(c,(c._x==null?c.scrollLeft:c._x)+.6);c.scrollLeft=c._x}}
+ requestAnimationFrame(tick)})();
+root.addEventListener('pointerdown',e=>{const c=e.target.closest('.up-todoclip');if(!c||e.pointerType=='touch'||e.button)return;tmoved=false;tdrag={c,x:e.clientX,l:c.scrollLeft,id:e.pointerId}});
+root.addEventListener('pointermove',e=>{if(!tdrag)return;const dx=e.clientX-tdrag.x;if(!tmoved&&Math.abs(dx)<6)return;if(!tmoved){tmoved=true;tdrag.c.classList.add('up-drag')}const c=tdrag.c,w=c.firstElementChild;c._x=w&&w.classList.contains('up-still')?tdrag.l-dx:wrapX(c,tdrag.l-dx);c.scrollLeft=c._x});
+const tend=()=>{if(!tdrag)return;const c=tdrag.c;c.classList.remove('up-drag');c._x=c.scrollLeft;tdrag=null};
+addEventListener('pointerup',tend);addEventListener('pointercancel',tend);
+root.addEventListener('click',e=>{if(tmoved){e.preventDefault();e.stopPropagation();tmoved=false}},true);
 root.addEventListener('click',e=>{const b=e.target.closest('[data-up]');if(!b)return;const a=b.dataset.up,id=b.dataset.id,p=S.photos.find(x=>x.id==id);
- if(a=='gview'){GVIEW=id=='list'?'list':'grid';draw()}
+ if(a=='todo'){const k=b.dataset.k;if(k=='photo'){draw('gallery');setTimeout(()=>hl(document.querySelector('.up-add')),30)}else{draw('edit');setTimeout(()=>hl(document.getElementById('f-'+k)),30)}}
+ else if(a=='gview'){GVIEW=id=='list'?'list':'grid';draw()}
  else if(a=='preview')openPreview();
  else if(a=='zoom')openZoom(id);
  else if(a=='del')confirmDel(id);
