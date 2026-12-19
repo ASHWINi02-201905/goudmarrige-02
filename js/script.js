@@ -99,6 +99,6 @@ btn.disabled=true;say('Creating your order…');
 try{const plan=F.elements.plan.value,o=await post('api/create-order.php',{plan,duration:F.elements.duration.value});await rzp();
 new Razorpay({key:o.key_id,order_id:o.order_id,amount:o.amount,currency:o.currency,name:'Goud Marriage',description:o.plan_name,theme:{color:'#075329'},
 modal:{ondismiss:()=>{btn.disabled=false;say('Payment window closed. You can try again.')}},
-handler:async r=>{say('Verifying payment…');try{const v=await post('api/verify-payment.php',r);window.gmPaid=[...paid(),plan];try{sessionStorage.gmPaid=JSON.stringify(window.gmPaid)}catch(x){}say(v.message);unlock()}catch(x){say('We could not confirm the payment yet. Do not pay again; contact support.')}}}).open();say('')}
+handler:async r=>{say('Verifying payment…');try{const v=await post('api/verify-payment.php',r);window.gmPaid=[...paid(),plan];try{sessionStorage.gmPaid=JSON.stringify(window.gmPaid)}catch(x){}try{if(window.GM&&GM.user())GM.addPlan(plan,F.elements.duration.value)}catch(x){}say(v.message);unlock()}catch(x){say('We could not confirm the payment yet. Do not pay again; contact support.')}}}).open();say('')}
 catch(x){btn.disabled=false;say(x.ok?x.message:'Payment could not start. Please try again later.')}}}
 if(!window.PAGES)initPay();
