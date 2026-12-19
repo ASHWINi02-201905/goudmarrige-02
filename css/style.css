@@ -226,3 +226,9 @@ header>a{order:1}header nav{order:2}.acct{order:3}#menu{order:4}
 
 /* Option selectors (dropdowns): 7px rounded corners, same as the buttons */
 select{border-radius:7px}
+
+/* No borders on any button, also when clicked. Light fill keeps outline-style buttons visible. Keyboard focus keeps a ring for accessibility. */
+.btn,button,input[type=button],input[type=submit],input[type=reset],.acct-btn,.pfico,.up-pill,.btn.bad,.btn.alt{border:0!important}
+.btn.alt,.acct-btn{background:#eef7f0}.btn.alt:hover,.acct-btn:hover{background:#dff0e4}
+.btn:focus,button:focus,input[type=button]:focus,input[type=submit]:focus,input[type=reset]:focus,.acct-btn:focus,.pfico:focus,.up-pill:focus,.btn:active,button:active{outline:none!important;box-shadow:none}
+.btn:focus-visible,button:focus-visible,.acct-btn:focus-visible,.pfico:focus-visible,.up-pill:focus-visible{outline:2px solid #D6A72C!important;outline-offset:2px}
