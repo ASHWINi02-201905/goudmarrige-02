@@ -237,3 +237,8 @@ select{border-radius:7px}
 *:focus,*:focus-within,*:focus-visible{outline:none}
 input:focus:not([aria-invalid=true]),select:focus:not([aria-invalid=true]),textarea:focus:not([aria-invalid=true]),.up-form .dform input:focus:not([aria-invalid=true]),.up-form .dform select:focus:not([aria-invalid=true]),.up-form .dform textarea:focus:not([aria-invalid=true]){outline:none!important;border-color:#bbb!important;box-shadow:none}
 .up-add:focus-within,.up-zoom:focus-visible,a:focus,a:focus-visible,summary:focus,[tabindex]:focus{outline:none!important}
+
+/* Cards: 4px rounded corners (buttons keep their own radius) */
+.box,.pcard,.plancard,.pc,.quick,.stat,.dpanel,.side,.panel,.mapbox,.ocard,.locked,.danger,#filters,.search,details,.acct-menu,#up-dlg,.up-hero,.up-sec,.up-tile,.up-plan,.up-pv,.up-add,.up-form fieldset,.up-noph{border-radius:4px}
+.pc,.pcard,.plancard,.up-tile,.up-hero,.side,.mapbox,.ocard,.quick{overflow:hidden}
+.side.up-side{overflow-y:auto}

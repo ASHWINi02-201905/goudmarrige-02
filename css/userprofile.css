@@ -162,3 +162,8 @@ input:focus:not([aria-invalid=true]),select:focus:not([aria-invalid=true]),texta
 .up-add:focus-within,.up-zoom:focus-visible,a:focus,a:focus-visible,summary:focus,[tabindex]:focus{outline:none!important}
 
 .up-hl,label.up-hl,.up-add.up-hl{animation:none!important;background:none!important;box-shadow:none!important;outline:none!important}
+
+/* Cards: 4px rounded corners (buttons keep their own radius) */
+.box,.pcard,.plancard,.pc,.quick,.stat,.dpanel,.side,.panel,.mapbox,.ocard,.locked,.danger,#filters,.search,details,.acct-menu,#up-dlg,.up-hero,.up-sec,.up-tile,.up-plan,.up-pv,.up-add,.up-form fieldset,.up-noph{border-radius:4px}
+.pc,.pcard,.plancard,.up-tile,.up-hero,.side,.mapbox,.ocard,.quick{overflow:hidden}
+.side.up-side{overflow-y:auto}
