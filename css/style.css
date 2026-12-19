@@ -494,3 +494,16 @@ main:has(.gate) section>.wrap{flex:1;display:flex;width:100%;max-width:none;marg
 .gate .gate-act .btn{width:190px;min-width:0;padding:0 16px}
 .gate>.gate-note{margin:16px 0 0;max-width:none}
 @media(max-width:480px){.gate .gate-act{width:100%;max-width:320px}.gate .gate-act .btn{width:100%}}
+/* Login prompt: every row fills the same column width */
+.gate>*:not(.gate-ico){width:100%;max-width:560px}
+.gate>p{max-width:560px;text-wrap:balance}
+.gate h2{font-size:2rem;text-wrap:balance}
+.gate-pts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.gate-pts li{justify-content:center;padding:10px 8px;border-radius:10px;text-align:center}
+.gate .gate-act{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.gate .gate-act .btn{width:100%}
+.gate>.gate-note{max-width:560px}
+@media(max-width:560px){.gate-pts{grid-template-columns:1fr}.gate .gate-act{grid-template-columns:1fr;max-width:560px}}
+.gate>p:not(.gate-note){font-size:18px}.gate>.gate-note{font-size:16px}@media(max-width:560px){.gate>p:not(.gate-note){font-size:16px}}
+.gate>p:not(.gate-note){font-size:17.5px;text-wrap:wrap;white-space:normal}
+.gate>p:not(.gate-note){font-size:17px}
