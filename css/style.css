@@ -123,7 +123,7 @@ header>a{background:transparent}header nav a,.quick a{color:#075329}header nav a
 .act{padding-left:18px}.act li{margin:6px 0}
 .row{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid #eadfb9}
 .row h3{margin:0}.row img,.ph0{width:72px;height:88px;object-fit:cover;object-position:top;background:#e8eee5}
-.badge{display:inline-block;padding:2px 10px;background:#eef7f0;color:#075329;font-size:12px;font-weight:700;border:1px solid #075329}.badge.gold{background:#fff3cf;border-color:#D6A72C;color:#7a5a00}
+.badge{display:inline-block;padding:2px 10px;background:#eef7f0;color:#075329;font-size:12px;font-weight:700;border:1px solid #075329}.badge.gold{background:#ffffff;border-color:#D6A72C;color:#7a5a00}
 .dform{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;align-items:end}.dform .full{grid-column:1/-1;margin:0}
 .danger{border:1px solid #b3261e;padding:16px;margin-top:28px}.danger h3{color:#b3261e}.btn.bad{background:#b3261e;border-color:#b3261e}.btn.bad:hover{background:#8f1d17}
 .tbl{width:100%;border-collapse:collapse}.tbl th,.tbl td{text-align:left;padding:10px;border-bottom:1px solid #eadfb9}.tbl{display:block;overflow-x:auto}
@@ -279,7 +279,7 @@ footer .ft-bar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wra
 @media(max-width:560px){footer .ft{grid-template-columns:1fr}footer{padding-top:40px}}
 
 /* Profile details: locked notice and plan cards */
-.lockbox{display:flex;gap:16px;align-items:flex-start;margin:18px 0;padding:18px 20px;background:#fff6dc;border:2px solid #D6A72C;border-left-width:8px;border-radius:10px}
+.lockbox{display:flex;gap:16px;align-items:flex-start;margin:18px 0;padding:18px 20px;background:#ffffff;border:2px solid #D6A72C;border-left-width:8px;border-radius:10px}
 .lockbox b{display:block;font-size:1.2rem;color:#075329;margin-bottom:4px}
 .lockbox p{margin:0 0 14px}
 .lockbox .btn{margin:0}
