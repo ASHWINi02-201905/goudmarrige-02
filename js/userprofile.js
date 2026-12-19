@@ -61,6 +61,7 @@ const fmtDate=t=>new Date(t).toLocaleDateString('en-IN',{day:'numeric',month:'sh
 const fmtTime=t=>{if(!/^\d{2}:\d{2}$/.test(t||''))return '';const [h,m]=t.split(':'),H=+h;return (H%12||12)+':'+m+' '+(H<12?'AM':'PM')};
 const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.getTime()};
 const hv=h=>{const [f,i]=String(h).split("'");return f*12+ +i};
+const NR='Not required';
 const HEIGHTS=[];for(let f=4;f<=6;f++)for(let i=(f==4?6:0);i<12;i++){if(f==6&&i>6)break;HEIGHTS.push(f+"'"+i)}
 const RASHI=['Mesha (Aries)','Vrishabha (Taurus)','Mithuna (Gemini)','Karka (Cancer)','Simha (Leo)','Kanya (Virgo)','Tula (Libra)','Vrischika (Scorpio)','Dhanu (Sagittarius)','Makara (Capricorn)','Kumbha (Aquarius)','Meena (Pisces)'];
 const NAK=['Ashwini','Bharani','Krittika','Rohini','Mrigashira','Ardra','Punarvasu','Pushya','Ashlesha','Magha','Purva Phalguni','Uttara Phalguni','Hasta','Chitra','Swati','Vishakha','Anuradha','Jyeshtha','Mula','Purva Ashadha','Uttara Ashadha','Shravana','Dhanishta','Shatabhisha','Purva Bhadrapada','Uttara Bhadrapada','Revati'];
@@ -98,7 +99,7 @@ V.overview=()=>{const d=S.d,m=mainPhoto(),p=pct(),miss=missing(),D=GM.data();
 
 const sec=(t,body)=>`<article class="up-sec"><div class="up-sech"><h3>${t}</h3><a class="btn alt" href="myprofile.html?tab=edit">${svg('edit')}Edit</a></div>${body}</article>`;
 V.profile=()=>{const d=S.d,p=S.p;
- const range=(a,b,u)=>a&&b?`${a} to ${b}${u||''}`:(a||b?(a||b)+(u||''):'');
+ const range=(a,b,u)=>{if(a==NR&&b==NR)return NR;a=a==NR?'':a;b=b==NR?'':b;return a&&b?`${a} to ${b}${u||''}`:(a||b?(a||b)+(u||''):'')};
  return `<div class="up-top"><h2>My Profile</h2><div><a class="btn" href="myprofile.html?tab=edit">${svg('edit')}Edit Profile</a><button type="button" class="btn alt" data-up="preview">${svg('eye')}Preview Profile</button></div></div>${flash()}
  ${sec('Personal Details',dl([['Full name',d.name],['Gender',d.gender],['Date of birth',dob()],['Age',ageOf(d.dob)?ageOf(d.dob)+' years':''],['Height',d.height],['Marital status',d.mar],['Mother tongue',d.tongue],['Religion',d.religion],['Caste',d.caste],['Sub-caste',d.sub],['Gothram',d.gothram],['Native place',d.native],['Current location',d.loc],['About me',d.about,1]]))}
  ${sec('Education &amp; Career',dl([['Qualification',d.qual],['College',d.college],['Occupation',d.job],['Company',d.company],['Annual income',d.income],['Work location',d.wloc]]))}
@@ -144,9 +145,9 @@ V.prefs=()=>{const p=S.p,f=(n,l,o)=>fld(p,n,l,{pre:'p',...o});
  <div class="up-msg" id="up-msg" role="alert"></div>
  <form class="up-form" id="up-prefs" novalidate><fieldset><legend>Preferred partner</legend><div class="dform">
  ${f('amin','Preferred age: from',{req:1,type:'number',attr:'min="18" max="75" inputmode="numeric"'})}${f('amax','Preferred age: to',{req:1,type:'number',attr:'min="18" max="75" inputmode="numeric"'})}
- ${f('hmin','Height: minimum',{sel:HEIGHTS})}${f('hmax','Height: maximum',{sel:HEIGHTS})}
- ${f('edu','Education',{max:120})}${f('job','Profession',{max:120})}${f('loc','Location',{max:120})}${f('com','Community',{sel:['Goud','Ediga','Settibalija','Any']})}
- ${f('mar','Marital status',{sel:[...MAR,'Any']})}${f('more','Additional expectations',{area:4,max:400,full:1})}</div></fieldset>
+ ${f('hmin','Height: minimum',{sel:[NR,...HEIGHTS]})}${f('hmax','Height: maximum',{sel:[NR,...HEIGHTS]})}
+ ${f('edu','Education',{max:120})}${f('job','Profession',{max:120})}${f('loc','Location',{max:120})}${f('com','Community',{sel:[NR,'Goud','Ediga','Settibalija','Any']})}
+ ${f('mar','Marital status',{sel:[NR,...MAR,'Any']})}${f('more','Additional expectations',{area:4,max:400,full:1})}</div></fieldset>
  <div class="up-formacts"><button class="btn" type="submit">${svg('check')}Save Preferences</button><a class="btn alt" href="myprofile.html?tab=profile">${svg('x')}Cancel</a></div></form>`};
 
 const tile=(p,main,i)=>{const alt=main?'Main profile photo of '+S.d.name:'Photo '+i+' of '+S.d.name;
@@ -221,7 +222,7 @@ const vPrefs=v=>{const e={},a=+v.amin,b=+v.amax;
  if(!v.amin)e.amin='Enter the lowest preferred age.';else if(!(a>=18&&a<=75))e.amin='Enter an age from 18 to 75.';
  if(!v.amax)e.amax='Enter the highest preferred age.';else if(!(b>=18&&b<=75))e.amax='Enter an age from 18 to 75.';
  if(!e.amin&&!e.amax&&a>b)e.amax='The highest age must not be lower than the lowest age.';
- if(v.hmin&&v.hmax&&hv(v.hmin)>hv(v.hmax))e.hmax='The maximum height must not be below the minimum.';
+ if(v.hmin&&v.hmax&&v.hmin!=NR&&v.hmax!=NR&&hv(v.hmin)>hv(v.hmax))e.hmax='The maximum height must not be below the minimum.';
  if(v.more&&v.more.length>400)e.more='Keep this within 400 characters.';
  return e};
 const vals=f=>{const v={};for(const [k,x] of new FormData(f))if(typeof x=='string')v[k]=x.trim();return v};
