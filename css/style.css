@@ -587,16 +587,17 @@ footer{padding-bottom:72px!important}
 
 .fitscreen .pcard{justify-content:flex-start!important}
 
-/* Hero: small label above the headline and three key points under the buttons */
+/* Hero: small label above the headline and three key-point cards under the buttons */
 .lead .copy .eyebrow{flex:0 0 100%;display:flex;align-items:center;gap:10px;margin:0;color:#8a6a10;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.82rem}
 .lead .copy .eyebrow::before{content:"";width:34px;height:2px;background:#D6A72C;flex:none}
-.lead .copy .hero-points{flex:0 0 100%;list-style:none;margin:14px 0 0;padding:16px 0 0;border-top:1px solid #D6A72C55;display:grid;gap:10px}
-.lead .copy .hero-points li{display:flex;align-items:center;gap:10px;color:#1d3b27;font-size:1rem}
-.lead .copy .hero-points svg{flex:none;width:22px;height:22px;padding:4px;border-radius:50%;background:#D6A72C;fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.lead .copy .hero-points{flex:0 0 100%;max-width:600px;list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.lead .copy .hero-points li{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:14px;background:#fff;border-radius:4px;box-shadow:0 2px 10px #074b0b1a;color:#075329;font-size:.95rem;font-weight:600;line-height:1.35}
+.lead .copy .hero-points svg{flex:none;width:30px;height:30px;padding:7px;border-radius:50%;background:#FFF3C9;fill:none;stroke:#b78a0f;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:1100px) and (min-width:761px){.lead .copy .hero-points{grid-template-columns:1fr}.lead .copy .hero-points li{flex-direction:row;align-items:center;padding:10px 12px}}
 @media(max-width:760px){
 .lead:not(.plain) .copy .eyebrow{grid-column:1/-1;font-size:.74rem}
-.lead:not(.plain) .copy .hero-points{grid-column:1/-1;margin-top:6px;padding-top:12px;gap:8px}
-.lead .copy .hero-points li{font-size:.92rem}
+.lead:not(.plain) .copy .hero-points{grid-column:1/-1;grid-template-columns:1fr;max-width:none;margin-top:6px;gap:8px}
+.lead .copy .hero-points li{flex-direction:row;align-items:center;padding:10px 12px;font-size:.9rem}
 .lead:not(.plain) .copy .btn:nth-child(3):last-child{grid-column:auto}
 .lead:not(.plain) .copy .btn:only-of-type{grid-column:1/-1}
 }
