@@ -37,7 +37,7 @@ if(!U0){root.innerHTML=`<div class="gate"><span class="gate-ico">${svg('user')}<
 let U=U0;
 const KEY='gm_profile_'+U.uid;
 /* these profile fields are the same as the account's own fields, so the two always agree */
-const SHARED={name:'name',dob:'dob',height:'height',loc:'city',qual:'edu',job:'job',caste:'com',about:'about'};
+const SHARED={name:'name',dob:'dob',height:'height',loc:'city',qual:'edu',job:'job',caste:'com',ic:'ic',about:'about'};
 let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!S.d||!S.p||!Array.isArray(S.photos)||!S.s)S={d:{},p:{},photos:[],main:'',s:{vis:'all',email:true,sms:false,tips:true,hide:false,pv:true}};
 if(!('gender' in S.d))S.d.gender=U.looking=='Bride'?'Male':U.looking=='Groom'?'Female':'';
@@ -92,12 +92,12 @@ const sec=(t,body)=>`<article class="up-sec"><div class="up-sech"><h3>${t}</h3><
 V.profile=()=>{const d=S.d,p=S.p;
  const range=(a,b,u)=>{if(a==NR&&b==NR)return NR;a=a==NR?'':a;b=b==NR?'':b;return a&&b?`${a} to ${b}${u||''}`:(a||b?(a||b)+(u||''):'')};
  return `<div class="up-top"><h2>My Profile</h2><div><a class="btn" href="myprofile.html?tab=edit">${svg('edit')}Edit Profile</a><button type="button" class="btn alt" data-up="preview">${svg('eye')}Preview Profile</button></div></div>${flash()}
- ${sec('Personal Details',dl([['Full name',d.name],['Gender',d.gender],['Date of birth',dob()],['Age',ageOf(d.dob)?ageOf(d.dob)+' years':''],['Height',d.height],['Marital status',d.mar],['Mother tongue',d.tongue],['Religion',d.religion],['Caste',d.caste],['Sub-caste',d.sub],['Gothram',d.gothram],['Native place',d.native],['Current location',d.loc],['About me',d.about,1]]))}
+ ${sec('Personal Details',dl([['Full name',d.name],['Gender',d.gender],['Date of birth',dob()],['Age',ageOf(d.dob)?ageOf(d.dob)+' years':''],['Height',d.height],['Marital status',d.mar],['Mother tongue',d.tongue],['Religion',d.religion],['Caste',d.caste],['Inter-caste marriage',d.ic],['Sub-caste',d.sub],['Gothram',d.gothram],['Native place',d.native],['Current location',d.loc],['About me',d.about,1]]))}
  ${sec('Education &amp; Career',dl([['Qualification',d.qual],['College',d.college],['Occupation',d.job],['Company',d.company],['Annual income',d.income],['Work location',d.wloc]]))}
  ${sec('Family Details',dl([["Father's occupation",d.fjob],["Mother's occupation",d.mjob],['Brothers',d.brothers],['Sisters',d.sisters],['Family type',d.ftype],['Family status',d.fstatus],['Family location',d.floc]]))}
  ${sec('Horoscope Details',dl([['Birth date',dob()],['Birth time',fmtTime(d.btime)],['Birthplace',d.bplace],['Rashi',d.rashi],['Nakshatram',d.nak],['Gothram',d.gothram]]))}
  ${sec('Lifestyle &amp; Interests',dl([['Food habits',d.food],['Hobbies',d.hobbies],['Interests',d.interests],['Languages known',d.langs]]))}
- <article class="up-sec"><div class="up-sech"><h3>Partner Preferences</h3><a class="btn alt" href="myprofile.html?tab=prefs">${svg('edit')}Edit</a></div>${dl([['Preferred age',range(p.amin,p.amax,' years')],['Height',range(p.hmin,p.hmax)],['Education',p.edu],['Profession',p.job],['Location',p.loc],['Community',p.com],['Marital status',p.mar],['Additional expectations',p.more,1]])}</article>`};
+ <article class="up-sec"><div class="up-sech"><h3>Partner Preferences</h3><a class="btn alt" href="myprofile.html?tab=prefs">${svg('edit')}Edit</a></div>${dl([['Preferred age',range(p.amin,p.amax,' years')],['Height',range(p.hmin,p.hmax)],['Education',p.edu],['Profession',p.job],['Location',p.loc],['Community',p.com],['Marital status',p.mar],['Inter-caste marriage',p.ic],['Additional expectations',p.more,1]])}</article>`};
 
 /* form field builder: src = S.d or S.p, pre = id prefix */
 const fld=(src,n,l,o={})=>{const pre=o.pre||'f',id=pre+'-'+n,v=src[n]==null?'':src[n];
@@ -117,7 +117,7 @@ V.edit=()=>{const d=S.d,m=mainPhoto(),f=(n,l,o)=>fld(d,n,l,o);
  <label for="up-photo-in">Upload new photo<input id="up-photo-in" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="e-photo"><span class="fe" id="e-photo" role="alert"></span></label></div></div></fieldset>
  <fieldset><legend>Personal details</legend><div class="dform">
  ${f('name','Full name',{req:1,max:60,attr:'autocomplete="name"'})}${f('gender','Gender',{sel:['Female','Male']})}${f('dob','Date of birth',{req:1,type:'date',attr:`max="${dob18()}"`})}${f('height','Height',{req:1,sel:HEIGHTS})}
- ${f('mar','Marital status',{req:1,sel:MAR})}${f('tongue','Mother tongue',{max:40})}${f('religion','Religion',{max:40})}${f('caste','Caste',{max:40})}
+ ${f('mar','Marital status',{req:1,sel:MAR})}${f('tongue','Mother tongue',{max:40})}${f('religion','Religion',{max:40})}${f('caste','Caste',{max:40})}${f('ic','Inter-caste marriage',{sel:['Open to inter-caste','Same caste only']})}
  ${f('sub','Sub-caste',{max:60})}${f('gothram','Gothram',{max:40})}${f('native','Native place',{max:80})}${f('loc','Current location',{req:1,max:80})}
  ${f('about','About me',{area:5,max:600,full:1})}</div></fieldset>
  <fieldset><legend>Education &amp; career</legend><div class="dform">
@@ -138,7 +138,7 @@ V.prefs=()=>{const p=S.p,f=(n,l,o)=>fld(p,n,l,{pre:'p',...o});
  ${f('amin','Preferred age: from',{req:1,type:'number',attr:'min="18" max="75" inputmode="numeric"'})}${f('amax','Preferred age: to',{req:1,type:'number',attr:'min="18" max="75" inputmode="numeric"'})}
  ${f('hmin','Height: minimum',{sel:[NR,...HEIGHTS]})}${f('hmax','Height: maximum',{sel:[NR,...HEIGHTS]})}
  ${f('edu','Education',{max:120})}${f('job','Profession',{max:120})}${f('loc','Location',{max:120})}${f('com','Community',{sel:[NR,'Goud','Ediga','Settibalija','Any']})}
- ${f('mar','Marital status',{sel:[NR,...MAR,'Any']})}${f('more','Additional expectations',{area:4,max:400,full:1})}</div></fieldset>
+ ${f('mar','Marital status',{sel:[NR,...MAR,'Any']})}${f('ic','Inter-caste marriage',{sel:[NR,'Open to inter-caste','Same caste only','Any']})}${f('more','Additional expectations',{area:4,max:400,full:1})}</div></fieldset>
  <div class="up-formacts"><button class="btn" type="submit">${svg('check')}Save Preferences</button><a class="btn alt" href="myprofile.html?tab=profile">${svg('x')}Cancel</a></div></form>`};
 
 const tile=(p,main,i)=>{const alt=main?'Main profile photo of '+S.d.name:'Photo '+i+' of '+S.d.name;

@@ -19,7 +19,7 @@ const hash=async(pw,salt)=>{const t=salt+':'+pw;
  let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0;i<t.length;i++){const c=t.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}
  h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);
  return 'f'+(4294967296*(2097151&h2)+(h1>>>0)).toString(16)};
-const FIELDS=['name','email','mobile','dob','for','looking','mar','city','edu','job','com','height','about'];
+const FIELDS=['name','email','mobile','dob','for','looking','mar','city','edu','job','com','ic','height','about'];
 
 const GM=window.GM={
  users:()=>rd(KU,[]),
@@ -36,7 +36,7 @@ const GM=window.GM={
   if(us.some(u=>u.email==email))return{error:'An account with this email already exists. Please login.'};
   if(us.some(u=>tail(u.mobile)==tail(mobile)))return{error:'An account with this mobile number already exists. Please login.'};
   const salt=rnd()+rnd(),u={uid:'u'+Date.now().toString(36)+rnd(),pid:'GM-M'+Math.floor(100000+Math.random()*900000),name,email,mobile,salt,hash:await hash(pw,salt),
-   for:f.for||'',looking:f.looking||'',mar:f.mar||'',dob:f.dob||'',city:'',edu:'',job:'',com:'',height:'',about:'',created:Date.now()};
+   for:f.for||'',looking:f.looking||'',mar:f.mar||'',ic:f.ic||'',dob:f.dob||'',city:'',edu:'',job:'',com:'',height:'',about:'',created:Date.now()};
   us.push(u);if(!wr(KU,us))return{error:'Your browser would not save the account. Turn off private browsing and try again.'};
   wr(KS,u.uid);return{ok:true}},
  async login(idf,pw){
@@ -153,7 +153,7 @@ const VIEWS={
   <p>${browse}</p>`},
  profile:u=>`<h2>My profile</h2><p>Keep your details up to date. Member ID <b>${esc(u.pid)}</b>.</p>
   <form class="dform" id="pf">${inp('name','Full name',u.name,'required')}${inp('email','Email',u.email,'type="email" required')}${inp('mobile','Mobile number',u.mobile,'type="tel" required pattern="[0-9+ ]{10,15}"')}${inp('dob','Date of birth',u.dob,'type="date"')}
-  ${sel('for','Profile is for',['Myself','Son','Daughter','Brother','Sister','Friend','Relative'],u.for)}${sel('looking','Looking for',['Bride','Groom'],u.looking)}${sel('mar','Marriage type',['First marriage','Second marriage'],u.mar)}${sel('height','Height',["5'0","5'2","5'4","5'6","5'8","5'10","6'0"],u.height)}
+  ${sel('for','Profile is for',['Myself','Son','Daughter','Brother','Sister','Friend','Relative'],u.for)}${sel('looking','Looking for',['Bride','Groom'],u.looking)}${sel('mar','Marriage type',['First marriage','Second marriage'],u.mar)}${sel('ic','Inter-caste marriage',['Open to inter-caste','Same caste only'],u.ic)}${sel('height','Height',["5'0","5'2","5'4","5'6","5'8","5'10","6'0"],u.height)}
   ${inp('city','City',u.city,'list="dl-city"')}${inp('edu','Education',u.edu,'list="dl-edu"')}${inp('job','Profession',u.job,'list="dl-job"')}${sel('com','Community',['Goud','Ediga','Settibalija'],u.com)}
   <label class="full">About<textarea name="about" rows="4" maxlength="600">${esc(u.about)}</textarea></label>
   ${dl('dl-city',['Hyderabad','Warangal','Karimnagar','Vijayawada','Bengaluru'])}${dl('dl-edu',['B.Tech','MBA','MBBS','M.Sc','Degree'])}${dl('dl-job',['Software Engineer','Doctor','Teacher','Banker','Business'])}

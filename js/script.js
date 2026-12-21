@@ -16,7 +16,7 @@ document.addEventListener('submit',e=>{const s=e.target;if(!s.classList.contains
 const $=s=>document.querySelector(s),Q=new URLSearchParams("?"+(QUERY||""));
 $('#menu').onclick=()=>$('nav').classList.toggle('open');
 const jobs=['Software Engineer','Doctor','Teacher','Banker','Business'],eds=['B.Tech','MBBS','M.Sc','MBA','Degree'],cities=['Hyderabad','Warangal','Karimnagar','Vijayawada','Bengaluru'],hs=["5'0","5'2","5'4","5'6","5'8","5'10"];
-const make=(t,id,i,img)=>({id:'GM-'+t+id,t,img,age:23+i*3%17,h:hs[(i+(t=='G'?3:0))%6],edu:eds[i%5],job:jobs[i%5],com:['Goud','Ediga','Settibalija'][i%3],mar:'First marriage',city:cities[i%5]});
+const make=(t,id,i,img)=>({id:'GM-'+t+id,t,img,age:23+i*3%17,h:hs[(i+(t=='G'?3:0))%6],edu:eds[i%5],job:jobs[i%5],com:['Goud','Ediga','Settibalija'][i%3],mar:'First marriage',city:cities[i%5],ic:i%3==1?'Open to inter-caste':'Same caste only'});
 const all=[];
 for(let i=0;i<8;i++)all.push(make('B',101+i,i,'B'+(101+i)));
 for(let i=0;i<5;i++)all.push(make('G',101+i,i,'G'+(101+i)));
@@ -50,7 +50,7 @@ const V=$('#view');if(V){const k=V.dataset.k,p=all.find(x=>x.id==Q.get('id')),st
 let paid=window.gmPaid||[];try{paid=window.GM&&GM.user()?GM.plans():JSON.parse(sessionStorage.gmPaid||'[]')}catch(e){}
 const open=p&&paid.includes({B:'girls',G:'boys',N:'nri'}[p.t]),plan=p&&`<a class="btn" href="membership.html?id=${p.id}">Add plan</a>`;
 const sum=p&&`${p.img?`<img src="assets/images/profiles/${p.img}.png" alt="Profile ${p.id}">`:'<div class="ph">Photo not added</div>'}`;
-const info=p&&`<p>${p.age} years, ${p.h}<br>${p.edu}, ${p.job}<br>${p.com}, ${p.city}<br>${p.mar}</p>`;
+const info=p&&`<p>${p.age} years, ${p.h}<br>${p.edu}, ${p.job}<br>${p.com}, ${p.city}<br>${p.mar}<br>${p.ic}</p>`;
 const two=(h,body)=>`<div class="profile"><div class="card">${sum}</div><div class="box"><h2>${h}</h2>${body}<p class="pbtn"><a class="btn alt" href="${p.t=='B'?'brides':p.t=='G'?'grooms':'nri'}.html">Back to profiles</a></p></div></div>`;
 const lg=window.GM&&GM.user(),nxt=encodeURIComponent(PAGE+(QUERY?'?'+QUERY:''));
 if(k!='profile'&&!lg){V.innerHTML='<div class="gate"><span class="gate-ico"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span><h2>Please login first</h2><p>Login or register free to shortlist profiles, express interest and request contact details.</p><div class="gate-act"><a class="btn" href="login.html?next='+nxt+'">Login</a><a class="btn alt" href="register.html?next='+nxt+'">Register free</a></div></div>'}
