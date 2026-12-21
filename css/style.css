@@ -606,3 +606,18 @@ footer{padding-bottom:72px!important}
 .quick a[href="membership.html"],.quick a[href="membership.html"].on{background:#075329;color:#fff;font-weight:700;animation:none}
 .quick a[href="membership.html"]:hover,.quick a[href="membership.html"]:hover:not(.on){background:#053a08;color:#fff}
 .quick a[href="membership.html"] svg{stroke:#fff}
+
+/* Membership: Review and pay opens as a pop-up after a plan is selected */
+.memhint{text-align:center;margin:14px 0 0;color:#075329;font-weight:600}
+.paymodal{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:16px}
+.paymodal[hidden]{display:none}
+.pm-back{position:absolute;inset:0;background:#000000a6}
+.pm-box{position:relative;width:min(520px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:4px;padding:26px 24px 24px;box-shadow:0 12px 40px #0000008c}
+.pm-box h2{margin:0 0 12px;font-size:1.5rem}
+.pm-sum{font-size:1.15rem;font-weight:700;color:#075329;background:#FFF9E8;border-radius:4px;padding:12px 14px;margin:0 0 12px}
+.pm-box .btn{width:100%;justify-content:center;margin-top:6px}
+.pm-box .methods{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.pm-x{position:absolute;top:8px;right:10px;width:36px;height:36px;padding:0;background:none;color:#075329;font-size:28px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.pm-x:hover{background:#eef7f0}
+body.pm-open{overflow:hidden}
+.pm-x svg{display:none!important}

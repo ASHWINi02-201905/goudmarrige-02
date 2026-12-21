@@ -73,9 +73,14 @@ function initPay(){const F=document.querySelector('#pay');if(!F)return;
 const P={girls:[499,2499,4000],boys:[599,2999,5000],nri:[799,3999,6000]},D=['monthly','six_months','yearly'],T=['Monthly','6 Months','Yearly'];
 const q=typeof Q!='undefined'?Q:new URLSearchParams("?"+(QUERY||"")),id=q.get('id'),want=q.get('plan')||(id&&{B:'girls',G:'boys',N:'nri'}[id[3]]);
 if(P[want])F.elements.plan.value=want;
-const st=F.querySelector('#status'),btn=F.querySelector('button'),say=t=>st.textContent=t;
+const st=F.querySelector('#status'),btn=F.querySelector('#proceed'),say=t=>st.textContent=t;
 const draw=()=>{const p=F.elements.plan.value,i=D.indexOf(F.elements.duration.value);F.querySelectorAll('.price').forEach(e=>e.textContent='₹'+P[e.dataset.p][i].toLocaleString('en-IN'));F.querySelector('#summary').textContent=F.querySelector(':checked').parentNode.querySelector('h3').textContent+', '+T[i]+': ₹'+P[p][i].toLocaleString('en-IN')};
 F.onchange=draw;draw();
+/* The review box opens as a pop-up after a plan is selected */
+const M=F.querySelector('#paymodal'),openM=()=>{draw();M.hidden=false;document.body.classList.add('pm-open');btn.focus({preventScroll:true})},closeM=()=>{M.hidden=true;document.body.classList.remove('pm-open')};
+F.querySelectorAll('.plancard').forEach(c=>c.addEventListener('click',()=>setTimeout(()=>{if(M.hidden)openM()},0)));
+M.addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeM()});
+const kd=e=>{if(!document.body.contains(M)){document.removeEventListener('keydown',kd);document.body.classList.remove('pm-open');return}if(e.key=='Escape'&&!M.hidden)closeM()};document.addEventListener('keydown',kd);
 loadPrices().then(m=>{if(!m)return;for(const k in m)if(P[k]&&m[k].yearly)P[k][2]=m[k].yearly;draw()});
 const paid=()=>{try{if(window.GM&&GM.user())return GM.plans();return JSON.parse(sessionStorage.gmPaid||'[]')}catch(x){return window.gmPaid||[]}};
 const unlock=()=>{const l=document.querySelector('#locked'),need=id&&{B:'girls',G:'boys',N:'nri'}[id[3]];if(need&&paid().includes(need)){l.hidden=false;l.textContent='Unlocked (demo) for '+id+'. Family: father in business, mother a homemaker, one sibling. Contact: 90000 00000. These are sample details.'}};unlock();
