@@ -621,3 +621,7 @@ footer{padding-bottom:72px!important}
 .pm-x:hover{background:#eef7f0}
 body.pm-open{overflow:hidden}
 .pm-x svg{display:none!important}
+.pm-box{padding-top:18px}
+.pm-box h2{text-align:center;margin:0 0 16px;padding:0 40px;line-height:36px}
+#pay .pm-box{padding-top:8px}
+#pay .pm-box h2{margin:0 0 14px;text-align:center}
