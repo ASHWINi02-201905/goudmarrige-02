@@ -91,6 +91,9 @@ const goNext=()=>{const n=hashQ().get('next');return n&&/^[a-z]+(\?[\w=&%.\-]*)?
 const goto=h=>{if(location.hash.slice(1)==h)location.reload();else location.hash=h};
 
 /* ---------- navigation: account menu + quick bar ---------- */
+const sideId=u=>{let m=null;try{const S=JSON.parse(localStorage.getItem('gm_profile_'+u.uid));if(S&&Array.isArray(S.photos))m=S.photos.find(p=>p.id==S.main)||S.photos[0]}catch(e){}
+ const q=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ return `<a class="up-sideid" href="myprofile.html?tab=gallery" aria-label="Profile photo and ID, open photo gallery">${m&&m.src?`<img src="${q(m.src)}" alt="Your profile photo">`:`<span class="up-avatar" role="img" aria-label="No profile photo yet">${svg('user')}</span>`}<b>${q(u.name)}</b><small>${q(u.pid)}</small></a>`};
 const mountNav=()=>{
  const u=GM.user(),hd=document.querySelector('header');
  const mn=hd&&hd.querySelector('nav');
@@ -177,7 +180,7 @@ const render=()=>{
  const V=$('#acct-view');if(!V)return;const u=GM.user();
  if(!u){V.innerHTML='<div class="gate"><span class="gate-ico">'+svg('user')+'</span><h2>Please login</h2><p>Login to see your profile, interests and requests.</p><div class="gate-act"><a class="btn" href="login.html?next=account">Login</a><a class="btn alt" href="register.html?next=account">Register free</a></div></div>';return}
  const t=hashQ().get('tab'),tab=TABS.some(x=>x[0]==t)?t:'overview',d=GM.data(),n={interests:d.interests.length,requests:d.requests.length,shortlist:d.shortlist.length};
- V.innerHTML=`<div class="dash"><div class="side" aria-label="Account sections">${TABS.map(([k,l,i])=>`<a href="account.html?tab=${k}" class="${k==tab?'on':''}">${svg(i)}${l}${n[k]?`<span class="count">${n[k]}</span>`:''}</a>`).join('')}<a href="#logout" data-logout>${svg('out')}Logout</a></div><div class="dpanel">${VIEWS[tab](u,d)}</div></div>`;
+ V.innerHTML=`<div class="dash"><div class="side" aria-label="Account sections">${sideId(u)}${TABS.map(([k,l,i])=>`<a href="account.html?tab=${k}" class="${k==tab?'on':''}">${svg(i)}${l}${n[k]?`<span class="count">${n[k]}</span>`:''}</a>`).join('')}<a href="#logout" data-logout>${svg('out')}Logout</a></div><div class="dpanel">${VIEWS[tab](u,d)}</div></div>`;
 };
 const say=(id,t,bad)=>{const m=$(id);if(m){m.textContent=t;m.className='full '+(bad?'err':'ok')}};
 
