@@ -546,3 +546,23 @@ body{padding-bottom:0!important}
 footer{padding-bottom:72px!important}
 .profile .box.pright .pfeat{margin:12px 0 14px!important}
 .profile .box.pright .profile-plans .plancard .btn{margin-top:0!important}
+
+/* Hero alignment on every page: text column aligned with the header, headline balanced, buttons equal size and neatly lined up */
+.lead .copy{display:flex;flex-wrap:wrap;align-content:center;align-items:center;gap:12px;width:50%;padding:32px 3% 32px 2.5%;text-align:left}
+.lead .copy h1{flex:0 0 100%;margin:0 0 4px;line-height:1.12;text-wrap:balance}
+.lead .copy p{flex:0 0 100%;margin:0 0 12px;max-width:none;line-height:1.55}
+.lead .copy .btn{flex:1 1 170px;max-width:220px;margin:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 18px;text-align:center;white-space:nowrap}
+.lead>img{width:50%}
+@media(min-width:761px){.lead:not(.plain) .copy h1{font-size:clamp(2rem,min(4.6vw,9vh),4.6rem)}}
+@media(max-width:760px){
+.lead>img{width:100%;height:34vh;min-height:190px;max-height:300px;object-fit:cover;object-position:center top}
+.lead .copy{width:100%;padding:22px 5% 26px}
+.lead .copy h1{font-size:clamp(1.9rem,8vw,2.6rem)}
+.lead .copy p{font-size:1.05rem}
+.lead:not(.plain) .copy{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lead:not(.plain) .copy h1,.lead:not(.plain) .copy p{grid-column:1/-1}
+.lead:not(.plain) .copy .btn{min-width:0;max-width:none;width:100%;padding:13px 8px;font-size:14px}
+.lead:not(.plain) .copy .btn:nth-child(3):last-child{grid-column:1/-1}
+}
+.lead.plain .copy{width:100%;justify-content:center;text-align:center}
+.lead.plain .copy .btn{flex:0 1 auto}
