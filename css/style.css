@@ -603,6 +603,6 @@ footer{padding-bottom:72px!important}
 }
 
 /* Membership button stands out in the bottom bar: one solid colour, no animation */
-.quick a[href="membership.html"],.quick a[href="membership.html"].on{background:#C2410C;color:#fff;font-weight:700;animation:none}
-.quick a[href="membership.html"]:hover,.quick a[href="membership.html"]:hover:not(.on){background:#9A3412;color:#fff}
+.quick a[href="membership.html"],.quick a[href="membership.html"].on{background:#075329;color:#fff;font-weight:700;animation:none}
+.quick a[href="membership.html"]:hover,.quick a[href="membership.html"]:hover:not(.on){background:#053a08;color:#fff}
 .quick a[href="membership.html"] svg{stroke:#fff}
