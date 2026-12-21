@@ -566,3 +566,23 @@ footer{padding-bottom:72px!important}
 }
 .lead.plain .copy{width:100%;justify-content:center;text-align:center}
 .lead.plain .copy .btn{flex:0 1 auto}
+
+/* Alignment pass: one left edge on every page, equal-height cards with even gaps, centred login box, sensible profile card sizes */
+.fitscreen .wrap,.visitfit .wrap{padding-inline:2.5%}
+.fitscreen section>.wrap>h2,.fitscreen section>.wrap>p,.fitscreen .duo h2{padding-inline:0}
+.fitscreen section{padding-block:14px 6px}
+.fitscreen .grid,.fitscreen .duo{gap:16px;align-items:stretch!important}
+.fitscreen .duo{padding-inline:2.5%}
+.fitscreen .duo>div>h2{margin-bottom:8px}
+.fitscreen .pcard,.fitscreen .duo .box{height:100%}
+.aboutfit .pcard,.aboutfit .duo .box,.aboutfit .vcard,.aboutfit .ocard{border-radius:4px!important}
+.visitfit>.title,.fitscreen .title{text-align:center}
+/* Login: one neat centred column */
+.panel[data-auth=login]{max-width:460px;margin:24px auto;grid-template-columns:1fr!important}
+.panel[data-auth=login] .btn{width:100%;justify-content:center}
+/* Profile cards: 4 across on laptops, 3 on tablets, 2 on large phones, 1 on small phones */
+@media(min-width:1000px){#cards,[data-feature],#view>.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:700px) and (max-width:999px){#cards,[data-feature],#view>.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:521px) and (max-width:699px){#cards,[data-feature],#view>.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.fitscreen .pcard{justify-content:flex-start!important}
