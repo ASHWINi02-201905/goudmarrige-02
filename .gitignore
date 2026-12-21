@@ -1,0 +1,5 @@
+# secrets and live data: never commit
+config/config.php
+data/*
+!data/.gitkeep
+!data/.htaccess
